@@ -3,24 +3,36 @@ import SwiftUI
 
 struct ContentView: View {
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    @State private var regularDisplay = false
     @State private var appState = AppState()
 
     @Environment(\.scenePhase) private var scenePhase
     @AppStorage("preventAutoLock") private var preventAutoLock = false
 
+    private var onInnerDisplay: Bool {
+        horizontalSizeClass == .regular || regularDisplay
+    }
+
     private var needsCamera: Bool {
-        scenePhase == .active && horizontalSizeClass == .regular &&
+        let visible = scenePhase == .active ||
+            (scenePhase == .inactive && appState.cameraKeepAlive.multitaskingEnabled == true &&
+             appState.cameraKeepAlive.status.isActive)
+        return visible && onInnerDisplay &&
         appState.screenLab.isOuterScreenEnabled && appState.screenLab.keepAliveCameraRequested
     }
 
     private var keepAwake: Bool {
-        preventAutoLock && needsCamera && appState.screenLab.isAccessoryAvailable &&
+        scenePhase == .active && preventAutoLock && needsCamera && appState.screenLab.isAccessoryAvailable &&
         appState.cameraKeepAlive.status.isActive
     }
 
     var body: some View {
         adaptiveRoot
         .background(CoverRegistration(appState: appState))
+        .background(SceneOrientationReader { orientation, regular in
+            regularDisplay = regular
+            if orientation != .unknown { appState.innerOrientation = orientation }
+        })
         .task(id: needsCamera) {
             if needsCamera {
                 await appState.cameraKeepAlive.start()
@@ -47,11 +59,10 @@ struct ContentView: View {
 
     @ViewBuilder
     private var adaptiveRoot: some View {
-        if horizontalSizeClass == .compact {
+        if !onInnerDisplay {
             ClosedOuterView(appState: appState)
         } else {
             innerWorkspace
-                .background(SceneOrientationReader { appState.innerOrientation = $0 })
         }
     }
 
@@ -174,7 +185,7 @@ func automaticCoverTurns(inner: UIInterfaceOrientation, landscape: Int, portrait
 }
 
 private struct SceneOrientationReader: UIViewRepresentable {
-    let report: (UIInterfaceOrientation) -> Void
+    let report: (UIInterfaceOrientation, Bool) -> Void
 
     func makeUIView(context: Context) -> Reader { Reader() }
 
@@ -183,7 +194,7 @@ private struct SceneOrientationReader: UIViewRepresentable {
     }
 
     final class Reader: UIView {
-        var report: ((UIInterfaceOrientation) -> Void)?
+        var report: ((UIInterfaceOrientation, Bool) -> Void)?
         private var observation: NSKeyValueObservation?
 
         override func didMoveToWindow() {
@@ -192,7 +203,8 @@ private struct SceneOrientationReader: UIViewRepresentable {
                 Task { @MainActor in
                     guard let self, let scene = self.window?.windowScene else { return }
                     let orientation = scene.effectiveGeometry.interfaceOrientation
-                    if orientation != .unknown { self.report?(orientation) }
+                    // A narrow window on the inner screen can have compact traits.
+                    self.report?(orientation, scene.screen.traitCollection.horizontalSizeClass == .regular)
                 }
             }
         }

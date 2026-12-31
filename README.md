@@ -75,6 +75,12 @@ To display a list, use **Share list** in TradingView, then **TradingView → Set
 
 To check the shortcut, paste a shared HTTPS watchlist URL and confirm the cover loads without an inner login. Switch to Pump.fun and back using **Show Saved Watchlist**. Check that a non-TradingView domain, a sign-in URL, and an HTTP link cannot be saved through the shortcut.
 
+## Camera multitasking
+
+With the Duo unfolded and the camera running, check **ScreenLab → Camera multitasking**. DuoBrowser asks for multitasking camera access only when the capture session reports support. An enabled result describes the camera session. iOS still decides whether to present the cover.
+
+To test, leave the chart visible outside and place DuoBrowser alongside another app if the device offers that layout. Narrow the browser window, focus the other app, and check the chart timestamp after a minute. Test folding separately to confirm the camera stops. Going Home or covering DuoBrowser completely backgrounds the app and stops capture. There is no background chart or video-call mode.
+
 ## Rotation check
 
 Choose **Outer On → Lock Cover Rotation** to hold the current cover angle across turns, folds and relaunches. **Locked Angle** changes that angle manually. Turn the lock off to resume following the inner screen with your previous corrections.

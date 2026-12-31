@@ -27,6 +27,7 @@ final class CameraKeepAliveService {
     }
 
     var status: Status = .standby
+    private(set) var multitaskingEnabled: Bool?
     @ObservationIgnored let session = AVCaptureSession()
     @ObservationIgnored private let sessionQueue = DispatchQueue(label: "com.duobrowser.camera.keepalive")
 
@@ -78,6 +79,9 @@ final class CameraKeepAliveService {
                     }
                 }
                 if !captureSession.isRunning {
+                    if captureSession.isMultitaskingCameraAccessSupported {
+                        captureSession.isMultitaskingCameraAccessEnabled = true
+                    }
                     captureSession.startRunning()
                 }
                 continuation.resume(returning: captureSession.isRunning && !captureSession.isInterrupted)
@@ -85,6 +89,7 @@ final class CameraKeepAliveService {
         }
 
         guard !Task.isCancelled else { return }
+        multitaskingEnabled = captureSession.isMultitaskingCameraAccessEnabled
         status = result ? .active : .unavailable("Camera unavailable")
     }
 

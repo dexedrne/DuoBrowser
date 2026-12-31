@@ -81,6 +81,16 @@ struct ScreenLabView: View {
                     value: appState.cameraKeepAlive.status.label,
                     color: appState.cameraKeepAlive.status.isActive ? .green : .secondary
                 )
+                if let enabled = appState.cameraKeepAlive.multitaskingEnabled {
+                    statusRow(
+                        title: "Camera multitasking",
+                        value: enabled ? "Enabled" : "Unavailable",
+                        color: enabled ? .green : .secondary
+                    )
+                    Text("The cover requires DuoBrowser to stay visible. Going Home stops the camera.")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
             }
             .padding(12)
             .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
