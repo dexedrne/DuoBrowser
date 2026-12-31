@@ -1,0 +1,323 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		3B95F2C706A4407791B59A4C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 18DAE1930D8043B2897F42ED /* Assets.xcassets */; };
+		F7B17717002D4512BE77C572 /* DuoBrowserApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = D10A4F54FF874588A857435C /* DuoBrowserApp.swift */; };
+		898B30303DCC47E789618F8C /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D47B7F62474439AB8D44C59 /* AppState.swift */; };
+		A6DE6B84923840D39991CA3C /* BrowserTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85B08F0CC76C46EE85DF0D34 /* BrowserTab.swift */; };
+		79EA7FC2163E481FA2B53A79 /* ScreenLabConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = EDCCE82FB5D346A58D3B8339 /* ScreenLabConfig.swift */; };
+		256BA8BBAF2244559F65C948 /* CameraKeepAliveService.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1033A8C930E4BE3A444BDB8 /* CameraKeepAliveService.swift */; };
+		B1B9F37B4DCF40ADAB717A77 /* BrowserTileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B703350208EA4CB691B8AAAF /* BrowserTileView.swift */; };
+		86F280D2743E4EE1A2733DE9 /* ClosedOuterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4054EFEED254DAEB95AAA79 /* ClosedOuterView.swift */; };
+		D5A4351241DA4D28B3A837AD /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 224A6199BA774B6AB3DA5B73 /* ContentView.swift */; };
+		47F3DBC6620640B3B4F6BA46 /* InnerBrowserView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C8F30C4720D44B5A7A2B867 /* InnerBrowserView.swift */; };
+		9FE11DCE74B843FDA4F4E594 /* OuterScreenCanvas.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8558AAC3B53944B3AD2D9FA6 /* OuterScreenCanvas.swift */; };
+		49BC51230DCD41258E09657A /* SafariAddressBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = C50DF4FA82334FC6A12EF8CB /* SafariAddressBar.swift */; };
+		E2F736C637A24E7998FE38C6 /* ScreenLabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 016003828A1D4077BDBB94A5 /* ScreenLabView.swift */; };
+		05E32309BBF94D32946BCEBB /* WebViewContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 119D5DF9F1F74281A6CCEC48 /* WebViewContainer.swift */; };
+		A2F790D2CA2640858E7B3CEF /* CameraViewfinderOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7EA8E4AC93DE4D6AAD4A7662 /* CameraViewfinderOverlay.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		6CC282E4578D4D6EB1814485 /* DuoBrowser.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DuoBrowser.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		18DAE1930D8043B2897F42ED /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		C58AB8FE8BB74656A71DBF02 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		D10A4F54FF874588A857435C /* DuoBrowserApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuoBrowserApp.swift; sourceTree = "<group>"; };
+		0D47B7F62474439AB8D44C59 /* AppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppState.swift; sourceTree = "<group>"; };
+		85B08F0CC76C46EE85DF0D34 /* BrowserTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrowserTab.swift; sourceTree = "<group>"; };
+		EDCCE82FB5D346A58D3B8339 /* ScreenLabConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenLabConfig.swift; sourceTree = "<group>"; };
+		C1033A8C930E4BE3A444BDB8 /* CameraKeepAliveService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraKeepAliveService.swift; sourceTree = "<group>"; };
+		B703350208EA4CB691B8AAAF /* BrowserTileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrowserTileView.swift; sourceTree = "<group>"; };
+		B4054EFEED254DAEB95AAA79 /* ClosedOuterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClosedOuterView.swift; sourceTree = "<group>"; };
+		224A6199BA774B6AB3DA5B73 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		4C8F30C4720D44B5A7A2B867 /* InnerBrowserView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InnerBrowserView.swift; sourceTree = "<group>"; };
+		8558AAC3B53944B3AD2D9FA6 /* OuterScreenCanvas.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OuterScreenCanvas.swift; sourceTree = "<group>"; };
+		C50DF4FA82334FC6A12EF8CB /* SafariAddressBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SafariAddressBar.swift; sourceTree = "<group>"; };
+		016003828A1D4077BDBB94A5 /* ScreenLabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenLabView.swift; sourceTree = "<group>"; };
+		119D5DF9F1F74281A6CCEC48 /* WebViewContainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebViewContainer.swift; sourceTree = "<group>"; };
+		7EA8E4AC93DE4D6AAD4A7662 /* CameraViewfinderOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraViewfinderOverlay.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		3C70FB4FAC2945EA804A13CA /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		D5E0FCBD9C764A368C161812 = {
+			isa = PBXGroup;
+			children = (
+				C720678261104FFB9CC0BF87 /* DuoBrowser */,
+				AF75AE87484442C9ABADB0F5 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		AF75AE87484442C9ABADB0F5 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				6CC282E4578D4D6EB1814485 /* DuoBrowser.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		C720678261104FFB9CC0BF87 /* DuoBrowser */ = {
+			isa = PBXGroup;
+			children = (
+				D10A4F54FF874588A857435C /* DuoBrowserApp.swift */,
+				A65EBCD848E5466894DA517C /* Models */,
+				1F39640634A440858F8F13C2 /* Views */,
+				61307BE6CCB34AD3A619F217 /* Services */,
+				18DAE1930D8043B2897F42ED /* Assets.xcassets */,
+				C58AB8FE8BB74656A71DBF02 /* Info.plist */,
+			);
+			path = DuoBrowser;
+			sourceTree = "<group>";
+		};
+		A65EBCD848E5466894DA517C /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				0D47B7F62474439AB8D44C59 /* AppState.swift */,
+				85B08F0CC76C46EE85DF0D34 /* BrowserTab.swift */,
+				EDCCE82FB5D346A58D3B8339 /* ScreenLabConfig.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		1F39640634A440858F8F13C2 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				B703350208EA4CB691B8AAAF /* BrowserTileView.swift */,
+				7EA8E4AC93DE4D6AAD4A7662 /* CameraViewfinderOverlay.swift */,
+				B4054EFEED254DAEB95AAA79 /* ClosedOuterView.swift */,
+				224A6199BA774B6AB3DA5B73 /* ContentView.swift */,
+				4C8F30C4720D44B5A7A2B867 /* InnerBrowserView.swift */,
+				8558AAC3B53944B3AD2D9FA6 /* OuterScreenCanvas.swift */,
+				C50DF4FA82334FC6A12EF8CB /* SafariAddressBar.swift */,
+				016003828A1D4077BDBB94A5 /* ScreenLabView.swift */,
+				119D5DF9F1F74281A6CCEC48 /* WebViewContainer.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		61307BE6CCB34AD3A619F217 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				C1033A8C930E4BE3A444BDB8 /* CameraKeepAliveService.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		37766B7757DB4E16935FF56B /* DuoBrowser */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 918C72254B524970A242B881 /* Build configuration list for PBXNativeTarget "DuoBrowser" */;
+			buildPhases = (
+				022A95D542BC4601A8DD2CAD /* Sources */,
+				3C70FB4FAC2945EA804A13CA /* Frameworks */,
+				01935004796A41EC985D7A04 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = DuoBrowser;
+			productName = DuoBrowser;
+			productReference = 6CC282E4578D4D6EB1814485 /* DuoBrowser.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		9D12DE9D29534BEF86067540 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2720;
+				LastUpgradeCheck = 2720;
+				TargetAttributes = {
+					37766B7757DB4E16935FF56B = {
+						CreatedOnToolsVersion = 27.2;
+					};
+				};
+			};
+			buildConfigurationList = 674202B57B59492EBE5A3D52 /* Build configuration list for PBXProject "DuoBrowser" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = D5E0FCBD9C764A368C161812;
+			productRefGroup = AF75AE87484442C9ABADB0F5 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				37766B7757DB4E16935FF56B /* DuoBrowser */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		01935004796A41EC985D7A04 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3B95F2C706A4407791B59A4C /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		022A95D542BC4601A8DD2CAD /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F7B17717002D4512BE77C572 /* DuoBrowserApp.swift in Sources */,
+				898B30303DCC47E789618F8C /* AppState.swift in Sources */,
+				A6DE6B84923840D39991CA3C /* BrowserTab.swift in Sources */,
+				79EA7FC2163E481FA2B53A79 /* ScreenLabConfig.swift in Sources */,
+				256BA8BBAF2244559F65C948 /* CameraKeepAliveService.swift in Sources */,
+				B1B9F37B4DCF40ADAB717A77 /* BrowserTileView.swift in Sources */,
+				A2F790D2CA2640858E7B3CEF /* CameraViewfinderOverlay.swift in Sources */,
+				86F280D2743E4EE1A2733DE9 /* ClosedOuterView.swift in Sources */,
+				D5A4351241DA4D28B3A837AD /* ContentView.swift in Sources */,
+				47F3DBC6620640B3B4F6BA46 /* InnerBrowserView.swift in Sources */,
+				9FE11DCE74B843FDA4F4E594 /* OuterScreenCanvas.swift in Sources */,
+				49BC51230DCD41258E09657A /* SafariAddressBar.swift in Sources */,
+				E2F736C637A24E7998FE38C6 /* ScreenLabView.swift in Sources */,
+				05E32309BBF94D32946BCEBB /* WebViewContainer.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		0F2DB493FFDF4EF08DB4CE57 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.1;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		B3350DEEE96E4717A8930627 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.1;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		FF85CACDBF074623859FE5E0 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = DuoBrowser/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.1;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.duobrowser;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1";
+			};
+			name = Debug;
+		};
+		E3ACED742EE0404F8C4D65AC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = DuoBrowser/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.1;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.duobrowser;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		674202B57B59492EBE5A3D52 /* Build configuration list for PBXProject "DuoBrowser" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0F2DB493FFDF4EF08DB4CE57 /* Debug */,
+				B3350DEEE96E4717A8930627 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		918C72254B524970A242B881 /* Build configuration list for PBXNativeTarget "DuoBrowser" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FF85CACDBF074623859FE5E0 /* Debug */,
+				E3ACED742EE0404F8C4D65AC /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 9D12DE9D29534BEF86067540 /* Project object */;
+}

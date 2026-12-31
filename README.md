@@ -1,0 +1,67 @@
+# DuoBrowser
+
+A native **iPhone Duo** SwiftUI browser app built for **iOS 27.1+** with:
+
+- **Safari-style multi-tile browser** on the inner screen (choose **1, 2, 3, or 4 live `WKWebView` tiles** with focus ring, per-tile maximize/minimize, smart URL/search bar, favorites start page, and share sheet).
+- **Zero-black-bar outer screen layout** when folded closed (full-bleed **466×678 pt** / **1398×2034 px** edge-to-edge using native iOS 27 scene lifecycle and `UILaunchScreen`).
+- **ScreenLab** tab on the inner screen to customize what shows on the outer screen:
+  - **Clock** (date, optional seconds, custom greeting)
+  - **Banner** (custom headline, subtitle, font scale)
+  - **Ambient** (animated gradient themes + caption)
+  - **Photo** (`PhotosPicker` fill/fit + overlay caption)
+  - **Web** (render any live URL on the outer display)
+  - **Focus** (interactive tap counter with reset)
+  - Themes, custom colors, dimmer slider, corner badge toggle, and a live **466:678** preview.
+- **Outer screen stays on while unfolded** via Apple's iOS 27.1+ `CameraCaptureAccessory` API paired with an adjustable inner-screen `AVCaptureVideoPreviewLayer` viewfinder that you can shrink all the way down to **1 pt** (nearly invisible) and drag anywhere.
+
+## Requirements
+
+- **Xcode 27.1+** (built & verified on Xcode 27.2 / iOS 27.2 SDK)
+- **iPhone Duo** (physical device or iPhone Duo simulator in Xcode)
+- iOS 27.1+ (for `CameraCaptureAccessory` dual-display support)
+
+## Setup & Run
+
+1. Open `DuoBrowser.xcodeproj` in Xcode.
+2. Select the **DuoBrowser** target → **Signing & Capabilities**.
+3. Pick your Apple Developer **Team** and change the **Bundle Identifier** from `com.example.duobrowser` to something unique (e.g., `com.yourname.duobrowser`).
+4. Select your **iPhone Duo** (device or simulator) and press **Run** (`⌘R`).
+5. Grant **Camera** permission when prompted so iOS enables the `CameraCaptureAccessory` outer-display bridge while unfolded.
+
+## How the Unfolded Outer Screen Works
+
+On iOS 27.1+, Apple restricts simultaneous outer-display illumination while the iPhone Duo is unfolded to `CameraCaptureAccessory` with an active camera session and preview viewfinder.
+
+- DuoBrowser keeps a lightweight `AVCaptureVideoPreviewLayer` mounted across the inner workspace.
+- In **ScreenLab → Inner Viewfinder Size**, you can adjust its size from **1 pt** up to **180 pt**, lower its opacity down to **2%**, toggle its border, drag it anywhere (clamped safely inside the screen), or **double-tap** it to toggle between **1 pt** and **80 pt**.
+- When the iPhone Duo is folded closed, your ScreenLab design fills the outer screen edge-to-edge with no camera session required. Tap the corner **Browser** button to switch to compact single-pane Safari anytime.
+
+## Project Structure
+
+```text
+DuoBrowser/
+├── DuoBrowserApp.swift
+├── Info.plist
+├── Assets.xcassets/
+├── Models/
+│   ├── AppState.swift
+│   ├── BrowserTab.swift
+│   └── ScreenLabConfig.swift
+├── Services/
+│   └── CameraKeepAliveService.swift
+└── Views/
+    ├── BrowserTileView.swift
+    ├── CameraViewfinderOverlay.swift
+    ├── ClosedOuterView.swift
+    ├── ContentView.swift
+    ├── InnerBrowserView.swift
+    ├── OuterScreenCanvas.swift
+    ├── SafariAddressBar.swift
+    ├── ScreenLabView.swift
+    └── WebViewContainer.swift
+```
+
+## Notes
+
+- Free Apple Developer profiles allow up to **3 sideloaded apps** per device. If installation fails with a profile limit error, remove an unused sideloaded app on your Duo first.
+- All ScreenLab settings and custom photos are stored locally on-device (`UserDefaults` + app `Documents` directory).
