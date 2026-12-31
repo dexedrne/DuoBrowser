@@ -1,6 +1,8 @@
 import SwiftUI
 
 struct OuterScreenCanvas: View {
+    static let chartBackground = UIColor(red: 0.04, green: 0.06, blue: 0.10, alpha: 1)
+
     @Bindable var config: ScreenLabConfig
     var isInteractive: Bool = true
     var isPreview: Bool = false
@@ -12,7 +14,7 @@ struct OuterScreenCanvas: View {
         ZStack {
             if config.isOuterScreenEnabled {
                 if config.mode == .chart {
-                    Color(red: 0.04, green: 0.06, blue: 0.10).ignoresSafeArea()
+                    Color(uiColor: Self.chartBackground).ignoresSafeArea()
                 } else {
                     backgroundLayer
                 }
@@ -63,14 +65,7 @@ struct OuterScreenCanvas: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .clipped()
-        .onAppear {
-            if config.animateAmbient {
-                withAnimation(.easeInOut(duration: 6).repeatForever(autoreverses: true)) {
-                    ambientPhase = true
-                }
-            }
-        }
-        .onChange(of: config.animateAmbient) { _, animate in
+        .onChange(of: config.animateAmbient && config.mode != .chart, initial: true) { _, animate in
             if animate {
                 withAnimation(.easeInOut(duration: 6).repeatForever(autoreverses: true)) {
                     ambientPhase = true

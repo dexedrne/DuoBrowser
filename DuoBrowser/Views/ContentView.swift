@@ -130,6 +130,12 @@ private final class CoverHost: UIViewController {
 
     func install(_ state: AppState) {
         let child = UIHostingController(rootView: CoverContent(appState: state).ignoresSafeArea())
+        child.safeAreaRegions = []
+        for surface in [view, child.view].compactMap({ $0 }) {
+            surface.backgroundColor = OuterScreenCanvas.chartBackground
+            surface.isOpaque = true
+            surface.clipsToBounds = true
+        }
         addChild(child)
         view.addSubview(child.view)
         child.didMove(toParent: self)
@@ -143,8 +149,8 @@ private final class CoverHost: UIViewController {
         let origin = view.convert(CGPoint.zero, from: fixed)
         let right = view.convert(CGPoint(x: 1, y: 0), from: fixed)
         let angle = atan2(right.y - origin.y, right.x - origin.x)
-        let size = view.bounds.size
-        canvas.bounds = CGRect(x: 0, y: 0, width: min(size.width, size.height), height: max(size.width, size.height))
+        // Intermediate window sizes can expose a strip behind the chart during rotation.
+        canvas.bounds = fixed.bounds
         canvas.center = CGPoint(x: view.bounds.midX, y: view.bounds.midY)
         canvas.transform = CGAffineTransform(rotationAngle: angle)
     }
@@ -162,6 +168,8 @@ private final class CoverDelegate: NSObject, UIWindowSceneDelegate {
         guard let scene = scene as? UIWindowScene,
               let state = connectionOptions.sceneAccessoryUserInfo as? AppState else { return }
         let window = UIWindow(windowScene: scene)
+        window.backgroundColor = OuterScreenCanvas.chartBackground
+        window.isOpaque = true
         let host = CoverHost()
         window.rootViewController = host
         host.install(state)
