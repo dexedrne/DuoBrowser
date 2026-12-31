@@ -85,13 +85,11 @@ With the Duo unfolded and the camera running, check **ScreenLab → Camera multi
 
 To test, leave the chart visible outside and place DuoBrowser alongside another app if the device offers that layout. Narrow the browser window, focus the other app, and check the chart timestamp after a minute. Test folding separately to confirm the camera stops. Going Home or covering DuoBrowser completely backgrounds the app and stops capture. There is no background chart or video-call mode.
 
-## Rotation check
+## Cover orientation
 
-Choose **Outer On → Lock Cover Rotation** to hold the current cover angle across turns, folds and relaunches. **Locked Angle** changes that angle manually. Turn the lock off to resume following the inner screen with your previous corrections.
+The unfolded cover uses a fixed portrait layout with the top of the chart at the camera cutout. The cover no longer reads the inside window’s angle or the old rotation settings. The inner browser can still rotate normally.
 
-The unfolded cover uses a portrait-only accessory window. In automatic mode, its content follows the inner window’s resolved orientation. Choose **Outer On → Cover Rotation** to correct the current layout in quarter turns. If the top of the letters points right, select **90° Left**. Portrait and landscape corrections are saved separately. Select **Automatic** to reset the current layout.
-
-With Lock Cover Rotation on and Locked Angle set to Upright, turn the phone both ways while the inner screen rotates. Verify the cover stays upright relative to the camera cutout. Watch the entire transition and check for a brief turn or snap back. Confirm the chart loads and refreshes while the cover is visible. Unlock and rotate to each landscape direction. From the opposite side, check that text is upright and fills the cover. Test a 180-degree turn, fold and reopen, then check Web scrolling and the Focus buttons for alignment.
+To test, hold the unfolded phone in portrait, rotate through both landscape positions, then return to portrait. Check the chart stays aligned with the cutout throughout, including while the inside window is moving. Repeat with system rotation lock enabled. Fold and reopen, then check the Focus buttons and Web scrolling for touch alignment.
 
 ## Checking the unfolded display
 

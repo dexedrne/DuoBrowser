@@ -29,10 +29,7 @@ struct ContentView: View {
     var body: some View {
         adaptiveRoot
         .background(CoverRegistration(appState: appState))
-        .background(SceneOrientationReader { orientation, regular in
-            regularDisplay = regular
-            if orientation != .unknown { appState.innerOrientation = orientation }
-        })
+        .background(DisplaySizeReader { regularDisplay = $0 })
         .task(id: needsCamera) {
             if needsCamera {
                 await appState.cameraKeepAlive.start()
@@ -127,9 +124,30 @@ private struct CoverRegistration: UIViewControllerRepresentable {
     }
 }
 
-private final class CoverHost<Content: View>: UIHostingController<Content> {
+private final class CoverHost: UIViewController {
     override var supportedInterfaceOrientations: UIInterfaceOrientationMask { .portrait }
     override var prefersInterfaceOrientationLocked: Bool { true }
+
+    func install(_ state: AppState) {
+        let child = UIHostingController(rootView: CoverContent(appState: state).ignoresSafeArea())
+        addChild(child)
+        view.addSubview(child.view)
+        child.didMove(toParent: self)
+    }
+
+    override func viewWillLayoutSubviews() {
+        super.viewWillLayoutSubviews()
+        guard let screen = view.window?.windowScene?.screen, let canvas = children.first?.view else { return }
+        // Map the physical cover's top edge into the window even when UIKit rotates the scene.
+        let fixed = screen.fixedCoordinateSpace
+        let origin = view.convert(CGPoint.zero, from: fixed)
+        let right = view.convert(CGPoint(x: 1, y: 0), from: fixed)
+        let angle = atan2(right.y - origin.y, right.x - origin.x)
+        let size = view.bounds.size
+        canvas.bounds = CGRect(x: 0, y: 0, width: min(size.width, size.height), height: max(size.width, size.height))
+        canvas.center = CGPoint(x: view.bounds.midX, y: view.bounds.midY)
+        canvas.transform = CGAffineTransform(rotationAngle: angle)
+    }
 }
 
 private final class CoverDelegate: NSObject, UIWindowSceneDelegate {
@@ -144,48 +162,25 @@ private final class CoverDelegate: NSObject, UIWindowSceneDelegate {
         guard let scene = scene as? UIWindowScene,
               let state = connectionOptions.sceneAccessoryUserInfo as? AppState else { return }
         let window = UIWindow(windowScene: scene)
-        window.rootViewController = CoverHost(rootView: AlignedCover(appState: state).ignoresSafeArea())
+        let host = CoverHost()
+        window.rootViewController = host
+        host.install(state)
         self.window = window
         window.isHidden = false
     }
 }
 
-private struct AlignedCover: View {
+private struct CoverContent: View {
     let appState: AppState
-    @AppStorage("fixedCoverTurns") private var fixedTurns = -1
-    @AppStorage("coverLandscapeTurns") private var landscapeTurns = 0
-    @AppStorage("coverPortraitTurns") private var portraitTurns = 0
 
     var body: some View {
-        GeometryReader { bounds in
-            let turns = fixedTurns >= 0 ? fixedTurns : automaticCoverTurns(
-                inner: appState.innerOrientation, landscape: landscapeTurns, portrait: portraitTurns
-            )
-            let swap = !turns.isMultiple(of: 2)
-            OuterScreenCanvas(config: appState.screenLab, isInteractive: true)
-                // The auxiliary UIKit window can remain inactive while the inner scene is active.
-                .environment(\.scenePhase, appState.cameraKeepAlive.status.isActive ? .active : .inactive)
-                .frame(width: swap ? bounds.size.height : bounds.size.width,
-                       height: swap ? bounds.size.width : bounds.size.height)
-                .rotationEffect(.degrees(Double(turns) * 90))
-                .position(x: bounds.size.width / 2, y: bounds.size.height / 2)
-        }
+        OuterScreenCanvas(config: appState.screenLab, isInteractive: true)
+            .environment(\.scenePhase, appState.cameraKeepAlive.status.isActive ? .active : .inactive)
     }
 }
 
-func automaticCoverTurns(inner: UIInterfaceOrientation, landscape: Int, portrait: Int) -> Int {
-    // Opposite-facing displays reverse the landscape edges.
-    let base = switch inner {
-    case .landscapeRight: 3
-    case .portraitUpsideDown: 2
-    case .landscapeLeft: 1
-    default: 0
-    }
-    return (base + (inner.isLandscape ? landscape : portrait)) % 4
-}
-
-private struct SceneOrientationReader: UIViewRepresentable {
-    let report: (UIInterfaceOrientation, Bool) -> Void
+private struct DisplaySizeReader: UIViewRepresentable {
+    let report: (Bool) -> Void
 
     func makeUIView(context: Context) -> Reader { Reader() }
 
@@ -194,7 +189,7 @@ private struct SceneOrientationReader: UIViewRepresentable {
     }
 
     final class Reader: UIView {
-        var report: ((UIInterfaceOrientation, Bool) -> Void)?
+        var report: ((Bool) -> Void)?
         private var observation: NSKeyValueObservation?
 
         override func didMoveToWindow() {
@@ -202,9 +197,8 @@ private struct SceneOrientationReader: UIViewRepresentable {
             observation = window?.windowScene?.observe(\.effectiveGeometry, options: [.initial, .new]) { [weak self] _, _ in
                 Task { @MainActor in
                     guard let self, let scene = self.window?.windowScene else { return }
-                    let orientation = scene.effectiveGeometry.interfaceOrientation
                     // A narrow window on the inner screen can have compact traits.
-                    self.report?(orientation, scene.screen.traitCollection.horizontalSizeClass == .regular)
+                    self.report?(scene.screen.traitCollection.horizontalSizeClass == .regular)
                 }
             }
         }

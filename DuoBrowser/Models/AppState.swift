@@ -1,6 +1,5 @@
 import Foundation
 import Observation
-import UIKit
 
 enum InnerWorkspaceTab: String, CaseIterable, Identifiable {
     case browser
@@ -26,7 +25,6 @@ enum InnerWorkspaceTab: String, CaseIterable, Identifiable {
 @MainActor
 @Observable
 final class AppState {
-    var innerOrientation: UIInterfaceOrientation = .unknown
     var innerTab: InnerWorkspaceTab = .browser
     var tileCount: Int = 2
     var activeTileID: Int = 0
