@@ -4,6 +4,7 @@ import SwiftUI
 struct ScreenLabView: View {
     @Bindable var appState: AppState
     @AppStorage("preventAutoLock") private var preventAutoLock = false
+    @AppStorage("coverTimerEnd") private var timerEnd = 0.0
     @State private var selectedPhotoItem: PhotosPickerItem?
 
     private var config: ScreenLabConfig { appState.screenLab }
@@ -270,6 +271,21 @@ struct ScreenLabView: View {
                 .font(.headline)
 
             switch config.mode {
+            case .markets:
+                Text("BTC, ETH and SOL spot prices in USD from Coinbase. Refreshes every minute while visible. Prices may be delayed.")
+            case .world:
+                Text("Local times in New York, London, Tokyo and Sydney. The weekday follows each city.")
+            case .countdown:
+                Text("Start a visual countdown. No sound or notifications.")
+                HStack {
+                    ForEach([5, 15, 25, 60], id: \.self) { minutes in
+                        Button("\(minutes)m") {
+                            timerEnd = Date.now.timeIntervalSince1970 + Double(minutes * 60)
+                        }
+                    }
+                }
+                .buttonStyle(.borderedProminent)
+                Button("Reset", role: .destructive) { timerEnd = 0 }
             case .clock:
                 TextField("Greeting / status line", text: Bindable(config).clockGreeting)
                     .textFieldStyle(.roundedBorder)

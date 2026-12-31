@@ -36,6 +36,16 @@ On iOS 27.1+, Apple restricts simultaneous outer-display illumination while the 
 - In **ScreenLab → Inner Viewfinder Size**, you can adjust its size from **1 pt** up to **180 pt**, lower its opacity down to **2%**, toggle its border, drag it anywhere (clamped safely inside the screen), or **double-tap** it to toggle between **1 pt** and **80 pt**.
 - When the iPhone Duo is folded closed, your ScreenLab design fills the outer screen edge-to-edge with no camera session required. Tap the corner **Browser** button to switch to compact single-pane Safari anytime.
 
+## Cover dashboards
+
+Choose **Cover Design** in the browser status menu or open **ScreenLab → Display Mode**.
+
+- **Crypto** fetches public BTC, ETH and SOL spot prices in USD from Coinbase about once a minute while active. The timestamp is the fetch time. If a refresh fails, the previous set is marked stale. No account is needed.
+- **World** displays local times and weekdays for New York, London, Tokyo and Sydney.
+- **Timer** shows a silent countdown. Pick 5, 15, 25 or 60 minutes in ScreenLab. Switching modes leaves the deadline intact. Reset clears it.
+
+To check the dashboards, confirm all three prices fit in landscape, compare the weekdays across midnight in World, and start a five-minute timer. Switch away and back after a minute and confirm roughly four minutes remain.
+
 ## Cover shortcuts
 
 Use the status menu beside the tile controls to pause the camera, change designs, or select **Show Pump.fun**. This loads the public website in Web mode and replaces the saved Web URL. Anything on the cover is visible to people facing you. Sign-in and any site agreements are up to you.

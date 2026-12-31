@@ -5,6 +5,7 @@ struct OuterScreenCanvas: View {
     var isInteractive: Bool = true
     var isPreview: Bool = false
 
+    @AppStorage("coverTimerEnd") private var timerEnd = 0.0
     @State private var ambientPhase = false
 
     var body: some View {
@@ -15,7 +16,7 @@ struct OuterScreenCanvas: View {
                 contentLayer
                     .padding(isPreview ? 18 : 28)
 
-                if config.showCornerBadge && config.mode != .webWidget {
+                if config.showCornerBadge && ![.webWidget, .markets, .world].contains(config.mode) {
                     VStack {
                         HStack {
                             HStack(spacing: 5) {
@@ -106,6 +107,19 @@ struct OuterScreenCanvas: View {
     @ViewBuilder
     private var contentLayer: some View {
         switch config.mode {
+        case .markets:
+            GeometryReader { bounds in
+                let wide = bounds.size.width > bounds.size.height
+                CryptoBoard(compact: isPreview || wide)
+                    .padding(.horizontal, wide ? 56 : 0)
+                    .frame(maxHeight: .infinity)
+                    .foregroundStyle(config.effectiveTextColor)
+            }
+        case .world:
+            worldClock
+                .padding(.horizontal, isPreview ? 0 : 20)
+        case .countdown:
+            countdown
         case .clock:
             clockContent
         case .banner:
@@ -292,5 +306,134 @@ struct OuterScreenCanvas: View {
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+}
+
+private extension OuterScreenCanvas {
+    var worldClock: some View {
+        TimelineView(.everyMinute) { tick in
+            VStack(spacing: isPreview ? 9 : 20) {
+                ForEach(["America/New_York", "Europe/London", "Asia/Tokyo", "Australia/Sydney"], id: \.self) { id in
+                    if let zone = TimeZone(identifier: id) {
+                        HStack {
+                            VStack(alignment: .leading) {
+                                Text(zone.identifier.split(separator: "/").last.map(String.init)?.replacingOccurrences(of: "_", with: " ") ?? id)
+                                    .fontWeight(.semibold)
+                                Text(tick.date, format: .dateTime.weekday(.wide))
+                                    .opacity(0.8)
+                            }
+                            Spacer()
+                            Text(tick.date, format: .dateTime.hour().minute())
+                                .font(.system(size: isPreview ? 19 : 38, weight: .bold, design: .rounded))
+                                .monospacedDigit()
+                        }
+                        .environment(\.timeZone, zone)
+                        .font(.system(size: isPreview ? 11 : 21))
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.6)
+                        .padding(isPreview ? 8 : 16)
+                        .background(.black.opacity(0.16), in: RoundedRectangle(cornerRadius: 16))
+                    }
+                }
+            }
+            .foregroundStyle(config.effectiveTextColor)
+        }
+    }
+
+    var countdown: some View {
+        TimelineView(.periodic(from: .now, by: 1)) { tick in
+            let remaining = max(0, Int(ceil(timerEnd - tick.date.timeIntervalSince1970)))
+            VStack(spacing: isPreview ? 8 : 18) {
+                Image(systemName: remaining > 0 ? "timer" : "hourglass")
+                Text(timerEnd == 0 ? "Start in ScreenLab" : remaining == 0 ? "Time’s up" : "Remaining")
+                Text(String(format: "%02d:%02d", remaining / 60, remaining % 60))
+                    .font(.system(size: isPreview ? 50 : 104, weight: .bold, design: .rounded))
+                    .monospacedDigit()
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.5)
+            }
+            .foregroundStyle(config.effectiveTextColor)
+        }
+    }
+}
+
+private struct CryptoBoard: View {
+    let compact: Bool
+    private let symbols = ["BTC", "ETH", "SOL"]
+    @State private var prices: [String: Decimal] = [:]
+    @State private var updated: Date?
+    @State private var failed = false
+    @Environment(\.scenePhase) private var phase
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: compact ? 10 : 24) {
+            Label("Crypto · USD", systemImage: "chart.line.uptrend.xyaxis")
+                .font(.system(size: compact ? 16 : 30, weight: .bold))
+            ForEach(symbols, id: \.self) { symbol in
+                HStack {
+                    Text(symbol).fontWeight(.semibold)
+                    Spacer()
+                    if let price = prices[symbol] {
+                        Text(price, format: .currency(code: "USD").locale(Locale(identifier: "en_US")))
+                            .monospacedDigit().bold()
+                    } else {
+                        Text("—")
+                    }
+                }
+                .font(.system(size: compact ? 17 : 34, design: .rounded))
+                .lineLimit(1)
+                .minimumScaleFactor(0.6)
+                .padding(compact ? 9 : 18)
+                .background(.black.opacity(0.18), in: RoundedRectangle(cornerRadius: 16))
+            }
+            if failed {
+                Label(updated == nil ? "Prices unavailable" : "Stale prices", systemImage: "exclamationmark.triangle")
+            }
+            if let updated {
+                Text("Coinbase · fetched \(updated, style: .time)")
+            } else if !failed {
+                Text("Fetching Coinbase prices…")
+            }
+        }
+        .font(.system(size: compact ? 11 : 18))
+        .task(id: phase) {
+            guard phase == .active else { return }
+            while !Task.isCancelled {
+                do {
+                    var next: [String: Decimal] = [:]
+                    for symbol in symbols {
+                        next[symbol] = try await quote(symbol)
+                    }
+                    try Task.checkCancellation()
+                    prices = next
+                    updated = .now
+                    failed = false
+                } catch {
+                    guard !Task.isCancelled else { return }
+                    failed = true
+                }
+                do { try await Task.sleep(for: .seconds(60)) } catch { return }
+            }
+        }
+    }
+
+    private func quote(_ symbol: String) async throws -> Decimal {
+        struct Response: Decodable {
+            struct Quote: Decodable { let base, currency, amount: String }
+            let data: Quote
+        }
+        guard let url = URL(string: "https://api.coinbase.com/v2/prices/\(symbol)-USD/spot") else {
+            throw URLError(.badURL)
+        }
+        var request = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 8)
+        request.httpShouldHandleCookies = false
+        let (data, response) = try await URLSession.shared.data(for: request)
+        let quote = try JSONDecoder().decode(Response.self, from: data).data
+        guard (response as? HTTPURLResponse)?.statusCode == 200,
+              quote.base == symbol, quote.currency == "USD",
+              quote.amount.wholeMatch(of: #/[0-9]+(?:\.[0-9]+)?/#) != nil,
+              let amount = Decimal(string: quote.amount, locale: Locale(identifier: "en_US_POSIX")), amount > 0
+        else { throw URLError(.badServerResponse) }
+        return amount
     }
 }

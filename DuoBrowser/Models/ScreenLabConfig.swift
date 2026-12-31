@@ -4,7 +4,7 @@ import SwiftUI
 import UIKit
 
 enum OuterDisplayMode: String, CaseIterable, Identifiable, Codable {
-    case clock
+    case clock, markets, world, countdown
     case banner
     case ambient
     case photo
@@ -15,6 +15,9 @@ enum OuterDisplayMode: String, CaseIterable, Identifiable, Codable {
 
     var label: String {
         switch self {
+        case .markets: "Crypto"
+        case .world: "World"
+        case .countdown: "Timer"
         case .clock: "Clock"
         case .banner: "Banner"
         case .ambient: "Ambient"
@@ -31,7 +34,10 @@ enum OuterDisplayMode: String, CaseIterable, Identifiable, Codable {
         case .ambient: "sparkles"
         case .photo: "photo.fill"
         case .webWidget: "globe"
-        case .counter: "timer"
+        case .counter: "plus.circle"
+        case .markets: "chart.line.uptrend.xyaxis"
+        case .world: "globe.europe.africa"
+        case .countdown: "timer"
         }
     }
 }
