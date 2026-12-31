@@ -11,6 +11,7 @@ struct WebViewContainer: UIViewRepresentable {
     func makeUIView(context: Context) -> WKWebView {
         let config = WKWebViewConfiguration()
         config.allowsInlineMediaPlayback = true
+        config.defaultWebpagePreferences.preferredHTTPSNavigationPolicy = .errorOnFailure
         config.defaultWebpagePreferences.allowsContentJavaScript = true
 
         let webView = WKWebView(frame: .zero, configuration: config)
@@ -92,6 +93,10 @@ struct WebViewContainer: UIViewRepresentable {
             tile.syncState(from: webView)
         }
 
+        func webView(_ webView: WKWebView, didCommit navigation: WKNavigation!) {
+            tile.syncState(from: webView)
+        }
+
         func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
             tile.syncState(from: webView)
         }
@@ -118,6 +123,9 @@ struct SimpleWebView: UIViewRepresentable {
     func makeUIView(context: Context) -> WKWebView {
         let config = WKWebViewConfiguration()
         config.allowsInlineMediaPlayback = true
+        config.defaultWebpagePreferences.preferredHTTPSNavigationPolicy = .errorOnFailure
+        // A public cover must never inherit the browser's signed-in sessions.
+        config.websiteDataStore = .nonPersistent()
         let webView = WKWebView(frame: .zero, configuration: config)
         webView.allowsBackForwardNavigationGestures = true
         webView.scrollView.contentInsetAdjustmentBehavior = .never

@@ -42,6 +42,14 @@ Use the status menu beside the tile controls to pause the camera, change designs
 
 For device testing, launch with `--pump-cover` to save that preset and `--prevent-auto-lock` to enable the corresponding setting. Relaunch without arguments to verify both choices persist. Switch designs in the menu and return to Web to check the saved URL.
 
+## TradingView and sign-in privacy
+
+Use **Outer On → TradingView → Open Inside** for the TradingView website in the active tile. Inner tiles share persistent website data. The cover Web view has its own temporary session. Previous builds used the inner store for both, so previously saved website data can still exist in the browser. WebKit upgrades HTTP navigation to HTTPS and fails if the upgrade fails.
+
+To display a list, use **Share list** in TradingView, then **TradingView → Set Cover Watchlist** in the browser menu. Anyone with the link can view it. The app saves the URL locally. **Forget Watchlist** clears the shortcut. Disable sharing in TradingView to revoke the link. Keep private lists inside.
+
+To check the shortcut, paste a shared HTTPS watchlist URL and confirm the cover loads without an inner login. Switch to Pump.fun and back using **Show Saved Watchlist**. Check that a non-TradingView domain, a sign-in URL, and an HTTP link cannot be saved through the shortcut.
+
 ## Checking the unfolded display
 
 1. Unfold the Duo, open ScreenLab, and allow camera access. Check that **Camera Bridge** shows **Session Active** and the cover shows the selected design.

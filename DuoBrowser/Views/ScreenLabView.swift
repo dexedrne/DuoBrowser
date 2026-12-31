@@ -320,7 +320,7 @@ struct ScreenLabView: View {
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
                     .keyboardType(.URL)
-                Text("Any webpage you enter renders edge-to-edge on the outer display.")
+                Text("The cover uses a separate temporary session. Only enter public HTTPS links. Anyone facing the cover can see this page.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
 

@@ -24,11 +24,6 @@
 	<true/>
 	<key>NSCameraUsageDescription</key>
 	<string>DuoBrowser uses an optional lightweight camera session so iOS can keep your customized ScreenLab outer display active while iPhone Duo is unfolded.</string>
-	<key>NSAppTransportSecurity</key>
-	<dict>
-		<key>NSAllowsArbitraryLoadsInWebContent</key>
-		<true/>
-	</dict>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

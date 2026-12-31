@@ -151,8 +151,22 @@ final class ScreenLabConfig {
         }
     }
 
+    static func watchlistURL(_ input: String) -> String? {
+        guard let url = URLComponents(string: input.trimmingCharacters(in: .whitespacesAndNewlines)),
+              url.scheme?.lowercased() == "https",
+              ["www.tradingview.com", "tradingview.com"].contains(url.host?.lowercased()),
+              url.user == nil, url.password == nil, url.port == nil,
+              url.percentEncodedPath.wholeMatch(of: #/\/watchlists\/[0-9]+\/?/#) != nil
+        else { return nil }
+        return "https://www.tradingview.com" + url.percentEncodedPath
+    }
+
     func showPump() {
-        widgetURLString = "https://pump.fun/"
+        showWebsite("https://pump.fun/")
+    }
+
+    func showWebsite(_ address: String) {
+        widgetURLString = address
         mode = .webWidget
         isOuterScreenEnabled = true
     }

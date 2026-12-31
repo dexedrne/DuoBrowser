@@ -81,6 +81,7 @@ final class BrowserTileModel: Identifiable {
         }
 
         errorMessage = nil
+        isSecure = false
         urlString = targetURLString
         addressText = targetURLString
         showingStartPage = false
@@ -123,7 +124,7 @@ final class BrowserTileModel: Identifiable {
         if let currentURL = webView.url?.absoluteString, currentURL != "about:blank" {
             urlString = currentURL
             addressText = currentURL
-            isSecure = currentURL.hasPrefix("https://")
+            isSecure = webView.hasOnlySecureContent && webView.url?.scheme == "https" && !webView.isLoading
             showingStartPage = false
         }
         if let pageTitle = webView.title, !pageTitle.isEmpty {

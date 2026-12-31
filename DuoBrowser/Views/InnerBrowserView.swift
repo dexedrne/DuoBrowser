@@ -5,6 +5,10 @@ struct InnerBrowserView: View {
 
     @AppStorage("preventAutoLock") private var preventAutoLock = false
 
+    @State private var editingWatchlist = false
+    @State private var watchlistInput = ""
+    @AppStorage("tradingViewWatchlist") private var savedWatchlist = ""
+
     var body: some View {
         VStack(spacing: 0) {
             browserToolbar
@@ -23,6 +27,21 @@ struct InnerBrowserView: View {
                     .animation(.spring(response: 0.34, dampingFraction: 0.86), value: appState.splitTwoVertically)
             }
             .background(Color(.systemGroupedBackground))
+        }
+        .alert("TradingView watchlist", isPresented: $editingWatchlist) {
+            TextField("https://www.tradingview.com/watchlists/…", text: $watchlistInput)
+                .textInputAutocapitalization(.never)
+                .autocorrectionDisabled()
+                .keyboardType(.URL)
+            Button("Cancel", role: .cancel) {}
+            Button("Show on Cover") {
+                guard let url = ScreenLabConfig.watchlistURL(watchlistInput) else { return }
+                savedWatchlist = url
+                appState.screenLab.showWebsite(url)
+            }
+            .disabled(ScreenLabConfig.watchlistURL(watchlistInput) == nil)
+        } message: {
+            Text("Paste a shared list link from TradingView. Anyone with the link can view it. The cover uses a separate session. Never enter credentials there.")
         }
     }
 
@@ -111,6 +130,26 @@ struct InnerBrowserView: View {
                 .disabled(!config.isOuterScreenEnabled)
             Toggle("Prevent Auto-Lock", isOn: $preventAutoLock)
                 .disabled(!config.isOuterScreenEnabled || !config.keepAliveCameraRequested)
+            Menu("TradingView", systemImage: "chart.xyaxis.line") {
+                Button("Open Inside") {
+                    appState.activeTile.navigate(to: "https://www.tradingview.com/")
+                }
+                if let url = ScreenLabConfig.watchlistURL(savedWatchlist) {
+                    Button("Show Saved Watchlist") { config.showWebsite(url) }
+                    Button("Forget Watchlist", role: .destructive) {
+                        if config.widgetURLString == url {
+                            config.mode = .clock
+                            config.widgetURLString = ""
+                        }
+                        savedWatchlist = ""
+                        watchlistInput = ""
+                    }
+                }
+                Button("Set Cover Watchlist…") {
+                    watchlistInput = savedWatchlist
+                    editingWatchlist = true
+                }
+            }
             Button("Show Pump.fun", systemImage: "globe") {
                 config.showPump()
             }
