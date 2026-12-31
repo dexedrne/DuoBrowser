@@ -19,24 +19,8 @@ struct ContentView: View {
     }
 
     var body: some View {
-        Group {
-            if #available(iOS 27.1, *) {
-                adaptiveRoot
-                    .sceneAccessory {
-                        CameraCaptureAccessory(
-                            isEnabled: Bindable(appState.screenLab).isOuterScreenEnabled
-                        ) {
-                            AlignedCover(appState: appState)
-                                .ignoresSafeArea()
-                        }
-                        .onAvailabilityChange { isAvailable in
-                            appState.screenLab.isAccessoryAvailable = isAvailable
-                        }
-                    }
-            } else {
-                adaptiveRoot
-            }
-        }
+        adaptiveRoot
+        .background(CoverRegistration(appState: appState))
         .task(id: needsCamera) {
             if needsCamera {
                 await appState.cameraKeepAlive.start()
@@ -89,41 +73,97 @@ struct ContentView: View {
     }
 }
 
+// Own the accessory scene so UIKit never starts a second rotation behind SwiftUI.
+private struct CoverRegistration: UIViewControllerRepresentable {
+    let appState: AppState
+
+    func makeUIViewController(context: Context) -> Controller {
+        let controller = Controller()
+        controller.view.backgroundColor = .clear
+        controller.view.isUserInteractionEnabled = false
+        let configuration = UISceneConfiguration(name: nil, sessionRole: .windowCameraCaptureAccessory)
+        configuration.delegateClass = CoverDelegate.self
+        controller.config = appState.screenLab
+        controller.registration = controller.registerSceneAccessory(
+            .cameraCapture(sceneConfiguration: configuration, userInfo: appState)
+        )
+        return controller
+    }
+
+    func updateUIViewController(_ controller: Controller, context: Context) {
+        controller.registration?.isEnabled = appState.screenLab.isOuterScreenEnabled
+    }
+
+    static func dismantleUIViewController(_ controller: Controller, coordinator: ()) {
+        if let registration = controller.registration {
+            controller.unregisterSceneAccessory(registration)
+        }
+    }
+
+    final class Controller: UIViewController {
+        var config: ScreenLabConfig?
+        var registration: UISceneAccessoryRegistration? {
+            didSet { setNeedsUpdateProperties() }
+        }
+
+        override func updateProperties() {
+            super.updateProperties()
+            let available = registration?.isAvailable ?? false
+            if config?.isAccessoryAvailable != available {
+                config?.isAccessoryAvailable = available
+            }
+        }
+    }
+}
+
+private final class CoverDelegate: NSObject, UIWindowSceneDelegate {
+    var window: UIWindow?
+
+    func supportedInterfaceOrientations(for windowScene: UIWindowScene) -> UIInterfaceOrientationMask {
+        .portrait
+    }
+
+    func scene(_ scene: UIScene, willConnectTo session: UISceneSession,
+               options connectionOptions: UIScene.ConnectionOptions) {
+        guard let scene = scene as? UIWindowScene,
+              let state = connectionOptions.sceneAccessoryUserInfo as? AppState else { return }
+        let window = UIWindow(windowScene: scene)
+        window.rootViewController = UIHostingController(rootView: AlignedCover(appState: state).ignoresSafeArea())
+        self.window = window
+        window.isHidden = false
+    }
+}
+
 private struct AlignedCover: View {
     let appState: AppState
     @AppStorage("coverLandscapeTurns") private var landscapeTurns = 0
     @AppStorage("coverPortraitTurns") private var portraitTurns = 0
-    @State private var coverOrientation: UIInterfaceOrientation = .unknown
 
     var body: some View {
         GeometryReader { bounds in
             let inner = appState.innerOrientation
             let adjustment = inner.isLandscape ? landscapeTurns : portraitTurns
-            let turns = (coverTurns(inner: inner, cover: coverOrientation) + adjustment) % 4
+            let turns = (coverTurns(inner: inner) + adjustment) % 4
             let swap = !turns.isMultiple(of: 2)
             OuterScreenCanvas(config: appState.screenLab, isInteractive: true)
+                // The auxiliary UIKit window can remain inactive while the inner scene is active.
+                .environment(\.scenePhase, appState.cameraKeepAlive.status.isActive ? .active : .inactive)
                 .frame(width: swap ? bounds.size.height : bounds.size.width,
                        height: swap ? bounds.size.width : bounds.size.height)
                 .rotationEffect(.degrees(Double(turns) * 90))
                 .position(x: bounds.size.width / 2, y: bounds.size.height / 2)
         }
-        .background(SceneOrientationReader { coverOrientation = $0 })
     }
 }
 
-private func coverTurns(inner: UIInterfaceOrientation, cover: UIInterfaceOrientation) -> Int {
-    func turns(_ orientation: UIInterfaceOrientation) -> Int? {
-        switch orientation {
-        case .portrait: 0
-        case .landscapeRight: 1
-        case .portraitUpsideDown: 2
-        case .landscapeLeft: 3
-        default: nil
-        }
+private func coverTurns(inner: UIInterfaceOrientation) -> Int {
+    // Opposite-facing displays reverse the landscape edges.
+    switch inner {
+    case .landscapeRight: 3
+    case .portraitUpsideDown: 2
+    case .landscapeLeft: 1
+    default: 0
     }
-    guard let front = turns(inner), let back = turns(cover) else { return 0 }
-    // The displays face opposite directions, so their landscape edges are reversed.
-    return (8 - front - back) % 4
 }
 
 private struct SceneOrientationReader: UIViewRepresentable {
