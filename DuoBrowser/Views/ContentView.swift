@@ -116,6 +116,11 @@ private struct CoverRegistration: UIViewControllerRepresentable {
     }
 }
 
+private final class CoverHost<Content: View>: UIHostingController<Content> {
+    override var supportedInterfaceOrientations: UIInterfaceOrientationMask { .portrait }
+    override var prefersInterfaceOrientationLocked: Bool { true }
+}
+
 private final class CoverDelegate: NSObject, UIWindowSceneDelegate {
     var window: UIWindow?
 
@@ -128,7 +133,7 @@ private final class CoverDelegate: NSObject, UIWindowSceneDelegate {
         guard let scene = scene as? UIWindowScene,
               let state = connectionOptions.sceneAccessoryUserInfo as? AppState else { return }
         let window = UIWindow(windowScene: scene)
-        window.rootViewController = UIHostingController(rootView: AlignedCover(appState: state).ignoresSafeArea())
+        window.rootViewController = CoverHost(rootView: AlignedCover(appState: state).ignoresSafeArea())
         self.window = window
         window.isHidden = false
     }
@@ -136,14 +141,15 @@ private final class CoverDelegate: NSObject, UIWindowSceneDelegate {
 
 private struct AlignedCover: View {
     let appState: AppState
+    @AppStorage("fixedCoverTurns") private var fixedTurns = -1
     @AppStorage("coverLandscapeTurns") private var landscapeTurns = 0
     @AppStorage("coverPortraitTurns") private var portraitTurns = 0
 
     var body: some View {
         GeometryReader { bounds in
-            let inner = appState.innerOrientation
-            let adjustment = inner.isLandscape ? landscapeTurns : portraitTurns
-            let turns = (coverTurns(inner: inner) + adjustment) % 4
+            let turns = fixedTurns >= 0 ? fixedTurns : automaticCoverTurns(
+                inner: appState.innerOrientation, landscape: landscapeTurns, portrait: portraitTurns
+            )
             let swap = !turns.isMultiple(of: 2)
             OuterScreenCanvas(config: appState.screenLab, isInteractive: true)
                 // The auxiliary UIKit window can remain inactive while the inner scene is active.
@@ -156,14 +162,15 @@ private struct AlignedCover: View {
     }
 }
 
-private func coverTurns(inner: UIInterfaceOrientation) -> Int {
+func automaticCoverTurns(inner: UIInterfaceOrientation, landscape: Int, portrait: Int) -> Int {
     // Opposite-facing displays reverse the landscape edges.
-    switch inner {
+    let base = switch inner {
     case .landscapeRight: 3
     case .portraitUpsideDown: 2
     case .landscapeLeft: 1
     default: 0
     }
+    return (base + (inner.isLandscape ? landscape : portrait)) % 4
 }
 
 private struct SceneOrientationReader: UIViewRepresentable {

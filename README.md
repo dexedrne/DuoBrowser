@@ -77,9 +77,11 @@ To check the shortcut, paste a shared HTTPS watchlist URL and confirm the cover 
 
 ## Rotation check
 
-The unfolded cover uses a portrait-only accessory window. Its content follows the inner window’s resolved orientation. Choose **Outer On → Cover Rotation** to correct the current layout in quarter turns. If the top of the letters points right, select **90° Left**. Portrait and landscape corrections are saved separately. Select **Automatic** to reset the current layout.
+Choose **Outer On → Lock Cover Rotation** to hold the current cover angle across turns, folds and relaunches. **Locked Angle** changes that angle manually. Turn the lock off to resume following the inner screen with your previous corrections.
 
-With rotation locked in portrait, turn the phone both ways. Watch the entire transition and check for a brief turn or snap back. Confirm the chart loads and refreshes while the cover is visible. Unlock and rotate to each landscape direction. From the opposite side, check that text is upright and fills the cover. Test a 180-degree turn, fold and reopen, then check Web scrolling and the Focus buttons for alignment.
+The unfolded cover uses a portrait-only accessory window. In automatic mode, its content follows the inner window’s resolved orientation. Choose **Outer On → Cover Rotation** to correct the current layout in quarter turns. If the top of the letters points right, select **90° Left**. Portrait and landscape corrections are saved separately. Select **Automatic** to reset the current layout.
+
+With Lock Cover Rotation on and Locked Angle set to Upright, turn the phone both ways while the inner screen rotates. Verify the cover stays upright relative to the camera cutout. Watch the entire transition and check for a brief turn or snap back. Confirm the chart loads and refreshes while the cover is visible. Unlock and rotate to each landscape direction. From the opposite side, check that text is upright and fills the cover. Test a 180-degree turn, fold and reopen, then check Web scrolling and the Focus buttons for alignment.
 
 ## Checking the unfolded display
 

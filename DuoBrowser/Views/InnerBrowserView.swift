@@ -5,6 +5,7 @@ struct InnerBrowserView: View {
 
     @AppStorage("preventAutoLock") private var preventAutoLock = false
 
+    @AppStorage("fixedCoverTurns") private var fixedTurns = -1
     @AppStorage("coverLandscapeTurns") private var landscapeTurns = 0
     @AppStorage("coverPortraitTurns") private var portraitTurns = 0
 
@@ -129,9 +130,17 @@ struct InnerBrowserView: View {
                 }
             }
             let landscape = appState.innerOrientation.isLandscape
-            Picker(landscape ? "Cover Rotation · Landscape" : "Cover Rotation · Portrait",
-                   selection: landscape ? $landscapeTurns : $portraitTurns) {
-                Text("Automatic").tag(0)
+            Toggle("Lock Cover Rotation", isOn: Binding(
+                get: { fixedTurns >= 0 },
+                set: { locked in
+                    fixedTurns = locked ? automaticCoverTurns(
+                        inner: appState.innerOrientation, landscape: landscapeTurns, portrait: portraitTurns
+                    ) : -1
+                }
+            ))
+            Picker(fixedTurns >= 0 ? "Locked Angle" : (landscape ? "Cover Rotation · Landscape" : "Cover Rotation · Portrait"),
+                   selection: fixedTurns >= 0 ? $fixedTurns : (landscape ? $landscapeTurns : $portraitTurns)) {
+                Text(fixedTurns >= 0 ? "Upright" : "Automatic").tag(0)
                 Text("90° Left").tag(3)
                 Text("90° Right").tag(1)
                 Text("180°").tag(2)
