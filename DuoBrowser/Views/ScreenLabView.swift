@@ -1,3 +1,4 @@
+import DuoCoverKit
 import PhotosUI
 import SwiftUI
 
@@ -73,8 +74,8 @@ struct ScreenLabView: View {
                 )
                 statusRow(
                     title: "iOS Accessory",
-                    value: config.isAccessoryAvailable ? "Ready" : "Waiting",
-                    color: config.isAccessoryAvailable ? .green : .orange
+                    value: appState.cameraKeepAlive.isAccessoryAvailable ? "Ready" : "Waiting",
+                    color: appState.cameraKeepAlive.isAccessoryAvailable ? .green : .orange
                 )
                 statusRow(
                     title: "Camera Bridge",

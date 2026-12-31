@@ -1,3 +1,4 @@
+import DuoCoverKit
 import Foundation
 import Observation
 
@@ -42,7 +43,7 @@ final class AppState {
     ]
 
     let screenLab = ScreenLabConfig()
-    let cameraKeepAlive = CameraKeepAliveService()
+    let cameraKeepAlive = DuoCoverSession()
 
     var activeTile: BrowserTileModel {
         let index = max(0, min(activeTileID, tiles.count - 1))

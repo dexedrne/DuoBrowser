@@ -1,0 +1,30 @@
+#!/usr/bin/env python3
+"""Check an already built iOS app without opening it or reading signing data."""
+import argparse
+import plistlib
+from pathlib import Path
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("app", type=Path, help="path to a built .app bundle")
+app = parser.parse_args().app
+try:
+    with (app / "Info.plist").open("rb") as file:
+        info = plistlib.load(file)
+except (OSError, ValueError, plistlib.InvalidFileException) as exc:
+    parser.error(str(exc))
+
+if not isinstance(info, dict):
+    parser.error("Info.plist must contain a dictionary")
+purpose = info.get("NSCameraUsageDescription")
+scene = info.get("UIApplicationSceneManifest")
+families = info.get("UIDeviceFamily")
+checks = {
+    "Nonempty camera purpose": isinstance(purpose, str) and bool(purpose.strip()),
+    "Multiple scenes enabled": isinstance(scene, dict) and scene.get("UIApplicationSupportsMultipleScenes") is True,
+    "iPhone device family": isinstance(families, list) and 1 in families,
+    "iOS device or simulator": info.get("DTPlatformName") in ("iphoneos", "iphonesimulator"),
+}
+for label, passed in checks.items():
+    print("PASS" if passed else "FAIL", label)
+print("Configuration only. Verify camera permission and cover presentation on a physical Duo.")
+raise SystemExit(0 if all(checks.values()) else 1)

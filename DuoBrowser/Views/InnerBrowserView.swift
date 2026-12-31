@@ -1,3 +1,4 @@
+import DuoCoverKit
 import SwiftUI
 
 struct InnerBrowserView: View {
@@ -109,7 +110,7 @@ struct InnerBrowserView: View {
         case .denied: return "Permission"
         case .unavailable: return "Unavailable"
         case .standby: return "Waiting"
-        case .active: return config.isAccessoryAvailable ? "Outer On" : "Waiting"
+        case .active: return appState.cameraKeepAlive.isAccessoryAvailable ? "Outer On" : "Waiting"
         }
     }
 
@@ -171,7 +172,7 @@ struct InnerBrowserView: View {
             HStack(spacing: 5) {
                 Circle()
                     .fill(config.isOuterScreenEnabled && config.keepAliveCameraRequested &&
-                          appState.cameraKeepAlive.status.isActive && config.isAccessoryAvailable
+                          appState.cameraKeepAlive.status.isActive && appState.cameraKeepAlive.isAccessoryAvailable
                           ? Color.green : Color.orange)
                     .frame(width: 7, height: 7)
                 Text(coverStatus).font(.caption2.weight(.semibold))

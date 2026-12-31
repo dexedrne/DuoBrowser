@@ -1,5 +1,7 @@
 # DuoBrowser
 
+**Build 19** uses [DuoCoverKit](DuoCoverKit.md) for the unfolded cover. [Download the standalone package, demo and checker](https://github.com/dexedrne/DuoBrowser/releases/download/0.1.0/DuoCoverKit-0.1.0.zip) to add a live cover view to your own app.
+
 A native **iPhone Duo** SwiftUI browser app built for **iOS 27.1+** with:
 
 - **Safari-style multi-tile browser** on the inner screen (choose **1, 2, 3, or 4 live `WKWebView` tiles** with focus ring, per-tile maximize/minimize, smart URL/search bar, favorites start page, and share sheet).
@@ -109,8 +111,6 @@ DuoBrowser/
 │   ├── AppState.swift
 │   ├── BrowserTab.swift
 │   └── ScreenLabConfig.swift
-├── Services/
-│   └── CameraKeepAliveService.swift
 └── Views/
     ├── BrowserTileView.swift
     ├── CameraViewfinderOverlay.swift

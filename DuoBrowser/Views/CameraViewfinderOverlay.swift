@@ -1,33 +1,5 @@
-@preconcurrency import AVFoundation
+import DuoCoverKit
 import SwiftUI
-
-struct CameraPreviewLayerView: UIViewRepresentable {
-    let session: AVCaptureSession
-
-    func makeUIView(context: Context) -> PreviewUIView {
-        let view = PreviewUIView()
-        view.backgroundColor = .black
-        view.previewLayer.session = session
-        view.previewLayer.videoGravity = .resizeAspectFill
-        return view
-    }
-
-    func updateUIView(_ uiView: PreviewUIView, context: Context) {
-        if uiView.previewLayer.session !== session {
-            uiView.previewLayer.session = session
-        }
-    }
-
-    final class PreviewUIView: UIView {
-        override class var layerClass: AnyClass {
-            AVCaptureVideoPreviewLayer.self
-        }
-
-        var previewLayer: AVCaptureVideoPreviewLayer {
-            layer as! AVCaptureVideoPreviewLayer
-        }
-    }
-}
 
 struct CameraViewfinderOverlay: View {
     @Bindable var appState: AppState
@@ -60,7 +32,7 @@ struct CameraViewfinderOverlay: View {
                 Color.clear
                     .allowsHitTesting(false)
 
-                CameraPreviewLayerView(session: appState.cameraKeepAlive.session)
+                DuoViewfinder(appState.cameraKeepAlive)
                     .frame(width: size, height: height)
                     .clipShape(RoundedRectangle(cornerRadius: isMicro ? 0 : min(16, size * 0.2), style: .continuous))
                     .overlay {

@@ -120,7 +120,6 @@ final class ScreenLabConfig {
     var counterValue: Int = 0 { didSet { save() } }
 
     // Runtime-only status
-    var isAccessoryAvailable: Bool = false
     var customPhoto: UIImage?
 
     private struct PersistedState: Codable {

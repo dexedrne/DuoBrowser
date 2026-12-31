@@ -1,17 +1,23 @@
+#if os(iOS)
 @preconcurrency import AVFoundation
 import Foundation
 import Observation
 
 @MainActor
 @Observable
-final class CameraKeepAliveService {
-    enum Status: Equatable {
+public final class DuoCoverSession {
+    public init() {}
+
+    public internal(set) var regularDisplay = false
+    public internal(set) var isAccessoryAvailable = false
+
+    public enum Status: Equatable {
         case standby
         case active
         case unavailable(String)
         case denied
 
-        var label: String {
+        public var label: String {
             switch self {
             case .standby: "Standby"
             case .active: "Session Active"
@@ -20,18 +26,23 @@ final class CameraKeepAliveService {
             }
         }
 
-        var isActive: Bool {
+        public var isActive: Bool {
             if case .active = self { return true }
             return false
         }
     }
 
-    var status: Status = .standby
-    private(set) var multitaskingEnabled: Bool?
+    public internal(set) var status: Status = .standby
+    public private(set) var multitaskingEnabled: Bool?
     @ObservationIgnored let session = AVCaptureSession()
-    @ObservationIgnored private let sessionQueue = DispatchQueue(label: "com.duobrowser.camera.keepalive")
+    @ObservationIgnored private static let sessionQueue = DispatchQueue(label: "DuoCoverKit.camera")
 
     func start() async {
+        guard let purpose = Bundle.main.object(forInfoDictionaryKey: "NSCameraUsageDescription") as? String,
+              !purpose.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+            status = .unavailable("Missing camera usage description")
+            return
+        }
         guard let device = AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: .back)
                 ?? AVCaptureDevice.default(for: .video) else {
             status = .unavailable("No camera on device")
@@ -59,10 +70,11 @@ final class CameraKeepAliveService {
         let captureSession = session
         guard !Task.isCancelled else { return }
         let result: Bool = await withCheckedContinuation { continuation in
-            sessionQueue.async {
+            Self.sessionQueue.async {
                 if captureSession.inputs.isEmpty {
                     captureSession.beginConfiguration()
-                    captureSession.sessionPreset = .low
+                    captureSession.automaticallyConfiguresApplicationAudioSession = false
+                    if captureSession.canSetSessionPreset(.low) { captureSession.sessionPreset = .low }
                     do {
                         let input = try AVCaptureDeviceInput(device: device)
                         guard captureSession.canAddInput(input) else {
@@ -95,7 +107,7 @@ final class CameraKeepAliveService {
 
     func stop() {
         let captureSession = session
-        sessionQueue.async {
+        Self.sessionQueue.async {
             if captureSession.isRunning {
                 captureSession.stopRunning()
             }
@@ -103,3 +115,4 @@ final class CameraKeepAliveService {
         status = .standby
     }
 }
+#endif
