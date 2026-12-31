@@ -66,8 +66,15 @@ struct PriceChart: View {
     @AppStorage("chartCandles") private var candles = false
     @AppStorage("chartCycle") private var cycle = false
     @Environment(\.scenePhase) private var phase
-    @State private var rows: [Candle] = []
-    @State private var fetched: Date?
+    private struct Snapshot {
+        let rows: [Candle]
+        let fetched: Date
+    }
+
+    // At most one in-memory history per coin and range. Never reuse a different market's prices.
+    @MainActor private static var cache: [String: Snapshot] = [:]
+    @State private var snapshot: Snapshot?
+    private var rows: [Candle] { snapshot?.rows ?? [] }
     @State private var failed = false
     @State private var offset = 0
 
@@ -89,7 +96,7 @@ struct PriceChart: View {
                     .background(.white.opacity(0.12), in: Capsule())
                 Spacer()
             }
-            if let first = rows.first, let last = rows.last, let fetched {
+            if let first = rows.first, let last = rows.last, let fetched = snapshot?.fetched {
                 let change = last.close / first.open - 1
                 let tint = change >= 0 ? up : down
                 HStack {
@@ -99,6 +106,15 @@ struct PriceChart: View {
                     Text(change, format: .percent.precision(.fractionLength(2)).sign(strategy: .always()))
                         .foregroundStyle(tint).bold()
                 }
+                if !compact, let low = rows.map(\.low).min(), let high = rows.map(\.high).max() {
+                    HStack {
+                        Text("Low  \(low, format: .number.precision(.fractionLength(low < 10 ? 4 : 2)))")
+                        Spacer()
+                        Text("High  \(high, format: .number.precision(.fractionLength(high < 10 ? 4 : 2)))")
+                    }
+                    .font(.system(size: 16, weight: .medium))
+                    .foregroundStyle(.secondary)
+                }
                 plot(tint: tint)
                 HStack {
                     Text(first.id, format: .dateTime.month(.abbreviated).day().hour().minute())
@@ -107,7 +123,7 @@ struct PriceChart: View {
                 }
                 .font(.system(size: compact ? 10 : 16))
                 .foregroundStyle(.secondary)
-                if failed || fetched.timeIntervalSince(last.id) > Double(span.interval + 180) {
+                if failed || Date.now.timeIntervalSince(fetched) > 90 || fetched.timeIntervalSince(last.id) > Double(span.interval + 180) {
                     Label("Delayed data", systemImage: "exclamationmark.triangle").foregroundStyle(.orange)
                 }
             } else {
@@ -128,14 +144,16 @@ struct PriceChart: View {
             guard phase == .active else { return }
             offset = 0
             while !Task.isCancelled {
-                rows = []
+                let key = symbol.rawValue + "-" + span.rawValue
+                snapshot = Self.cache[key]
                 failed = false
                 repeat {
                     do {
                         let values = try await history(symbol, span)
                         try Task.checkCancellation()
-                        rows = values
-                        fetched = .now
+                        let fresh = Snapshot(rows: values, fetched: .now)
+                        Self.cache[key] = fresh
+                        snapshot = fresh
                         failed = false
                     } catch {
                         guard !Task.isCancelled else { return }
@@ -152,20 +170,27 @@ struct PriceChart: View {
         let low = rows.map(\.low).min() ?? 0
         let high = rows.map(\.high).max() ?? 1
         let pad = max((high - low) * 0.08, high * 0.00001)
-        return Chart(rows) { bar in
-            if candles {
-                let color = bar.close >= bar.open ? up : down
-                RuleMark(x: .value("Time", bar.id), yStart: .value("Low", bar.low), yEnd: .value("High", bar.high))
-                    .lineStyle(StrokeStyle(lineWidth: 0.7))
-                    .foregroundStyle(color)
-                RectangleMark(x: .value("Time", bar.id), yStart: .value("Open", bar.open), yEnd: .value("Close", bar.close), width: .ratio(0.8))
-                    .foregroundStyle(color)
-            } else {
-                AreaMark(x: .value("Time", bar.id), yStart: .value("Base", low - pad), yEnd: .value("Close", bar.close))
-                    .foregroundStyle(LinearGradient(colors: [tint.opacity(0.32), tint.opacity(0)], startPoint: .top, endPoint: .bottom))
-                LineMark(x: .value("Time", bar.id), y: .value("Close", bar.close))
-                    .lineStyle(StrokeStyle(lineWidth: compact ? 1.5 : 2.5))
-                    .foregroundStyle(tint)
+        return Chart {
+            if let latest = rows.last {
+                RuleMark(y: .value("Last close", latest.close))
+                    .foregroundStyle(tint.opacity(0.65))
+                    .lineStyle(StrokeStyle(lineWidth: 1, dash: [5, 4]))
+            }
+            ForEach(rows) { bar in
+                if candles {
+                    let color = bar.close >= bar.open ? up : down
+                    RuleMark(x: .value("Time", bar.id), yStart: .value("Low", bar.low), yEnd: .value("High", bar.high))
+                        .lineStyle(StrokeStyle(lineWidth: 0.7))
+                        .foregroundStyle(color)
+                    RectangleMark(x: .value("Time", bar.id), yStart: .value("Open", bar.open), yEnd: .value("Close", bar.close), width: .ratio(0.8))
+                        .foregroundStyle(color)
+                } else {
+                    AreaMark(x: .value("Time", bar.id), yStart: .value("Base", low - pad), yEnd: .value("Close", bar.close))
+                        .foregroundStyle(LinearGradient(colors: [tint.opacity(0.32), tint.opacity(0)], startPoint: .top, endPoint: .bottom))
+                    LineMark(x: .value("Time", bar.id), y: .value("Close", bar.close))
+                        .lineStyle(StrokeStyle(lineWidth: compact ? 1.5 : 2.5))
+                        .foregroundStyle(tint)
+                }
             }
         }
         .chartYScale(domain: (low - pad)...(high + pad))
