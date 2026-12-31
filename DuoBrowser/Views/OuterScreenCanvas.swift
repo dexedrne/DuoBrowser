@@ -11,12 +11,16 @@ struct OuterScreenCanvas: View {
     var body: some View {
         ZStack {
             if config.isOuterScreenEnabled {
-                backgroundLayer
+                if config.mode == .chart {
+                    Color(red: 0.04, green: 0.06, blue: 0.10).ignoresSafeArea()
+                } else {
+                    backgroundLayer
+                }
 
                 contentLayer
                     .padding(isPreview ? 18 : 28)
 
-                if config.showCornerBadge && ![.webWidget, .markets, .world].contains(config.mode) {
+                if config.showCornerBadge && ![.webWidget, .chart, .markets, .world].contains(config.mode) {
                     VStack {
                         HStack {
                             HStack(spacing: 5) {
@@ -107,6 +111,8 @@ struct OuterScreenCanvas: View {
     @ViewBuilder
     private var contentLayer: some View {
         switch config.mode {
+        case .chart:
+            PriceChart(compact: isPreview)
         case .markets:
             GeometryReader { bounds in
                 let wide = bounds.size.width > bounds.size.height

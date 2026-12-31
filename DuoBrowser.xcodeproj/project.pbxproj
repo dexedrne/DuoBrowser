@@ -18,6 +18,7 @@
 		D5A4351241DA4D28B3A837AD /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 224A6199BA774B6AB3DA5B73 /* ContentView.swift */; };
 		47F3DBC6620640B3B4F6BA46 /* InnerBrowserView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C8F30C4720D44B5A7A2B867 /* InnerBrowserView.swift */; };
 		9FE11DCE74B843FDA4F4E594 /* OuterScreenCanvas.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8558AAC3B53944B3AD2D9FA6 /* OuterScreenCanvas.swift */; };
+		F08190C0461D4189A3AAB502 /* PriceChart.swift in Sources */ = {isa = PBXBuildFile; fileRef = D61ED0B924FA4AF29A51C410 /* PriceChart.swift */; };
 		49BC51230DCD41258E09657A /* SafariAddressBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = C50DF4FA82334FC6A12EF8CB /* SafariAddressBar.swift */; };
 		E2F736C637A24E7998FE38C6 /* ScreenLabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 016003828A1D4077BDBB94A5 /* ScreenLabView.swift */; };
 		05E32309BBF94D32946BCEBB /* WebViewContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 119D5DF9F1F74281A6CCEC48 /* WebViewContainer.swift */; };
@@ -38,6 +39,7 @@
 		224A6199BA774B6AB3DA5B73 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		4C8F30C4720D44B5A7A2B867 /* InnerBrowserView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InnerBrowserView.swift; sourceTree = "<group>"; };
 		8558AAC3B53944B3AD2D9FA6 /* OuterScreenCanvas.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OuterScreenCanvas.swift; sourceTree = "<group>"; };
+		D61ED0B924FA4AF29A51C410 /* PriceChart.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PriceChart.swift; sourceTree = "<group>"; };
 		C50DF4FA82334FC6A12EF8CB /* SafariAddressBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SafariAddressBar.swift; sourceTree = "<group>"; };
 		016003828A1D4077BDBB94A5 /* ScreenLabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenLabView.swift; sourceTree = "<group>"; };
 		119D5DF9F1F74281A6CCEC48 /* WebViewContainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebViewContainer.swift; sourceTree = "<group>"; };
@@ -103,6 +105,7 @@
 				224A6199BA774B6AB3DA5B73 /* ContentView.swift */,
 				4C8F30C4720D44B5A7A2B867 /* InnerBrowserView.swift */,
 				8558AAC3B53944B3AD2D9FA6 /* OuterScreenCanvas.swift */,
+				D61ED0B924FA4AF29A51C410 /* PriceChart.swift */,
 				C50DF4FA82334FC6A12EF8CB /* SafariAddressBar.swift */,
 				016003828A1D4077BDBB94A5 /* ScreenLabView.swift */,
 				119D5DF9F1F74281A6CCEC48 /* WebViewContainer.swift */,
@@ -198,6 +201,7 @@
 				D5A4351241DA4D28B3A837AD /* ContentView.swift in Sources */,
 				47F3DBC6620640B3B4F6BA46 /* InnerBrowserView.swift in Sources */,
 				9FE11DCE74B843FDA4F4E594 /* OuterScreenCanvas.swift in Sources */,
+				F08190C0461D4189A3AAB502 /* PriceChart.swift in Sources */,
 				49BC51230DCD41258E09657A /* SafariAddressBar.swift in Sources */,
 				E2F736C637A24E7998FE38C6 /* ScreenLabView.swift in Sources */,
 				05E32309BBF94D32946BCEBB /* WebViewContainer.swift in Sources */,
@@ -252,7 +256,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 8;
+				CURRENT_PROJECT_VERSION = 10;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = DuoBrowser/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 27.1;
@@ -277,7 +281,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 8;
+				CURRENT_PROJECT_VERSION = 10;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = DuoBrowser/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 27.1;

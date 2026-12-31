@@ -271,6 +271,11 @@ struct ScreenLabView: View {
                 .font(.headline)
 
             switch config.mode {
+            case .chart:
+                ChartControls()
+                Text("Coinbase USD candles refresh every minute. Cycle shows each coin for 30 seconds. Prices may be delayed.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
             case .markets:
                 Text("BTC, ETH and SOL spot prices in USD from Coinbase. Refreshes every minute while visible. Prices may be delayed.")
             case .world:

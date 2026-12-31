@@ -142,6 +142,13 @@ struct InnerBrowserView: View {
                 .disabled(!config.isOuterScreenEnabled)
             Toggle("Prevent Auto-Lock", isOn: $preventAutoLock)
                 .disabled(!config.isOuterScreenEnabled || !config.keepAliveCameraRequested)
+            Menu("Price Chart", systemImage: "chart.xyaxis.line") {
+                Button("Show Chart") {
+                    config.mode = .chart
+                    config.isOuterScreenEnabled = true
+                }
+                ChartControls()
+            }
             Menu("TradingView", systemImage: "chart.xyaxis.line") {
                 Button("Open Inside") {
                     appState.activeTile.navigate(to: "https://www.tradingview.com/")

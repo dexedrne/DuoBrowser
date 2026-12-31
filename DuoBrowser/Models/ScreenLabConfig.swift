@@ -4,7 +4,7 @@ import SwiftUI
 import UIKit
 
 enum OuterDisplayMode: String, CaseIterable, Identifiable, Codable {
-    case clock, markets, world, countdown
+    case clock, chart, markets, world, countdown
     case banner
     case ambient
     case photo
@@ -15,6 +15,7 @@ enum OuterDisplayMode: String, CaseIterable, Identifiable, Codable {
 
     var label: String {
         switch self {
+        case .chart: "Chart"
         case .markets: "Crypto"
         case .world: "World"
         case .countdown: "Timer"
@@ -35,6 +36,7 @@ enum OuterDisplayMode: String, CaseIterable, Identifiable, Codable {
         case .photo: "photo.fill"
         case .webWidget: "globe"
         case .counter: "plus.circle"
+        case .chart: "chart.xyaxis.line"
         case .markets: "chart.line.uptrend.xyaxis"
         case .world: "globe.europe.africa"
         case .countdown: "timer"
@@ -152,7 +154,9 @@ final class ScreenLabConfig {
     init() {
         load()
         loadPhotoFromDisk()
-        if ProcessInfo.processInfo.arguments.contains("--pump-cover") {
+        if ProcessInfo.processInfo.arguments.contains("--btc-chart") {
+            mode = .chart
+        } else if ProcessInfo.processInfo.arguments.contains("--pump-cover") {
             showPump()
         }
     }

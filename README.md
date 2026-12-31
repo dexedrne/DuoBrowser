@@ -36,6 +36,21 @@ On iOS 27.1+, Apple restricts simultaneous outer-display illumination while the 
 - In **ScreenLab → Inner Viewfinder Size**, you can adjust its size from **1 pt** up to **180 pt**, lower its opacity down to **2%**, toggle its border, drag it anywhere (clamped safely inside the screen), or **double-tap** it to toggle between **1 pt** and **80 pt**.
 - When the iPhone Duo is folded closed, your ScreenLab design fills the outer screen edge-to-edge with no camera session required. Tap the corner **Browser** button to switch to compact single-pane Safari anytime.
 
+## Price chart
+
+Choose **Outer On → Price Chart → Show Chart** or select **Chart** in ScreenLab. BTC/USD opens on a 24-hour line chart by default. Choose BTC, ETH, SOL, XRP or DOGE, toggle candlesticks, or enable **Cycle Coins** for a 30-second rotation.
+
+The chart uses [Coinbase Exchange candles](https://docs.cdp.coinbase.com/api-reference/exchange-api/rest-api/products/get-product-candles) with no account. It shows the latest candle close and change from the first candle’s open. The timestamp beside Coinbase is the last successful fetch. The newest candle can still change. Data may be delayed or incomplete.
+
+| Range | Bucket | Expected bars |
+| --- | --- | --- |
+| 1H | 1 minute | 60 |
+| 24H | 15 minutes | 96 |
+| 7D | 1 hour | 168 |
+| 30D | 6 hours | 120 |
+
+Check the cover by switching from BTC to SOL and changing the range. Confirm the label and prices update together, candlesticks fit the plot and a failed refresh marks previous data as delayed. Check the next coin appears after 30 seconds with cycling enabled.
+
 ## Cover dashboards
 
 Choose **Cover Design** in the browser status menu or open **ScreenLab → Display Mode**.
