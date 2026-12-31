@@ -26,7 +26,7 @@ struct ContentView: View {
                         CameraCaptureAccessory(
                             isEnabled: Bindable(appState.screenLab).isOuterScreenEnabled
                         ) {
-                            OuterScreenCanvas(config: appState.screenLab, isInteractive: true)
+                            AlignedCover(appState: appState)
                                 .ignoresSafeArea()
                         }
                         .onAvailabilityChange { isAvailable in
@@ -67,6 +67,7 @@ struct ContentView: View {
             ClosedOuterView(appState: appState)
         } else {
             innerWorkspace
+                .background(SceneOrientationReader { appState.innerOrientation = $0 })
         }
     }
 
@@ -83,6 +84,65 @@ struct ContentView: View {
 
             if appState.screenLab.isOuterScreenEnabled && appState.screenLab.keepAliveCameraRequested {
                 CameraViewfinderOverlay(appState: appState)
+            }
+        }
+    }
+}
+
+private struct AlignedCover: View {
+    let appState: AppState
+    @State private var coverOrientation: UIInterfaceOrientation = .unknown
+
+    var body: some View {
+        GeometryReader { bounds in
+            let turns = coverTurns(inner: appState.innerOrientation, cover: coverOrientation)
+            let swap = !turns.isMultiple(of: 2)
+            OuterScreenCanvas(config: appState.screenLab, isInteractive: true)
+                .frame(width: swap ? bounds.size.height : bounds.size.width,
+                       height: swap ? bounds.size.width : bounds.size.height)
+                .rotationEffect(.degrees(Double(turns) * 90))
+                .position(x: bounds.size.width / 2, y: bounds.size.height / 2)
+        }
+        .background(SceneOrientationReader { coverOrientation = $0 })
+    }
+}
+
+private func coverTurns(inner: UIInterfaceOrientation, cover: UIInterfaceOrientation) -> Int {
+    func turns(_ orientation: UIInterfaceOrientation) -> Int? {
+        switch orientation {
+        case .portrait: 0
+        case .landscapeRight: 1
+        case .portraitUpsideDown: 2
+        case .landscapeLeft: 3
+        default: nil
+        }
+    }
+    guard let front = turns(inner), let back = turns(cover) else { return 0 }
+    // The displays face opposite directions, so their landscape edges are reversed.
+    return (8 - front - back) % 4
+}
+
+private struct SceneOrientationReader: UIViewRepresentable {
+    let report: (UIInterfaceOrientation) -> Void
+
+    func makeUIView(context: Context) -> Reader { Reader() }
+
+    func updateUIView(_ view: Reader, context: Context) {
+        view.report = report
+    }
+
+    final class Reader: UIView {
+        var report: ((UIInterfaceOrientation) -> Void)?
+        private var observation: NSKeyValueObservation?
+
+        override func didMoveToWindow() {
+            super.didMoveToWindow()
+            observation = window?.windowScene?.observe(\.effectiveGeometry, options: [.initial, .new]) { [weak self] _, _ in
+                Task { @MainActor in
+                    guard let self, let scene = self.window?.windowScene else { return }
+                    let orientation = scene.effectiveGeometry.interfaceOrientation
+                    if orientation != .unknown { self.report?(orientation) }
+                }
             }
         }
     }

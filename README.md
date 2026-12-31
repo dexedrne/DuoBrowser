@@ -60,6 +60,10 @@ To display a list, use **Share list** in TradingView, then **TradingView → Set
 
 To check the shortcut, paste a shared HTTPS watchlist URL and confirm the cover loads without an inner login. Switch to Pump.fun and back using **Show Saved Watchlist**. Check that a non-TradingView domain, a sign-in URL, and an HTTP link cannot be saved through the shortcut.
 
+## Rotation check
+
+The unfolded cover follows the inner window’s resolved orientation. With rotation locked in portrait, turn the phone both ways and verify the cover stays portrait. Unlock and rotate to each landscape direction. From the opposite side, check that text is upright and fills the cover. Test a 180-degree turn, fold and reopen, then check Web scrolling and the Focus buttons for alignment.
+
 ## Checking the unfolded display
 
 1. Unfold the Duo, open ScreenLab, and allow camera access. Check that **Camera Bridge** shows **Session Active** and the cover shows the selected design.
