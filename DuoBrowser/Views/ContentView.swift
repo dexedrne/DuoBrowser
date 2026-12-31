@@ -91,11 +91,15 @@ struct ContentView: View {
 
 private struct AlignedCover: View {
     let appState: AppState
+    @AppStorage("coverLandscapeTurns") private var landscapeTurns = 0
+    @AppStorage("coverPortraitTurns") private var portraitTurns = 0
     @State private var coverOrientation: UIInterfaceOrientation = .unknown
 
     var body: some View {
         GeometryReader { bounds in
-            let turns = coverTurns(inner: appState.innerOrientation, cover: coverOrientation)
+            let inner = appState.innerOrientation
+            let adjustment = inner.isLandscape ? landscapeTurns : portraitTurns
+            let turns = (coverTurns(inner: inner, cover: coverOrientation) + adjustment) % 4
             let swap = !turns.isMultiple(of: 2)
             OuterScreenCanvas(config: appState.screenLab, isInteractive: true)
                 .frame(width: swap ? bounds.size.height : bounds.size.width,

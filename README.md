@@ -62,7 +62,9 @@ To check the shortcut, paste a shared HTTPS watchlist URL and confirm the cover 
 
 ## Rotation check
 
-The unfolded cover follows the inner window’s resolved orientation. With rotation locked in portrait, turn the phone both ways and verify the cover stays portrait. Unlock and rotate to each landscape direction. From the opposite side, check that text is upright and fills the cover. Test a 180-degree turn, fold and reopen, then check Web scrolling and the Focus buttons for alignment.
+The unfolded cover follows the inner window’s resolved orientation. Choose **Outer On → Cover Rotation** to correct the current layout in quarter turns. If the top of the letters points right, select **90° Left**. Portrait and landscape corrections are saved separately. Select **Automatic** to reset the current layout.
+
+With rotation locked in portrait, turn the phone both ways and verify the cover stays portrait. Unlock and rotate to each landscape direction. From the opposite side, check that text is upright and fills the cover. Test a 180-degree turn, fold and reopen, then check Web scrolling and the Focus buttons for alignment.
 
 ## Checking the unfolded display
 
