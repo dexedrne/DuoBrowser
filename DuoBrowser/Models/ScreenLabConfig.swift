@@ -146,6 +146,15 @@ final class ScreenLabConfig {
     init() {
         load()
         loadPhotoFromDisk()
+        if ProcessInfo.processInfo.arguments.contains("--pump-cover") {
+            showPump()
+        }
+    }
+
+    func showPump() {
+        widgetURLString = "https://pump.fun/"
+        mode = .webWidget
+        isOuterScreenEnabled = true
     }
 
     var primaryColor: Color {

@@ -1,3 +1,4 @@
+@preconcurrency import AVFoundation
 import SwiftUI
 
 struct ContentView: View {
@@ -41,6 +42,14 @@ struct ContentView: View {
                 await appState.cameraKeepAlive.start()
             } else {
                 appState.cameraKeepAlive.stop()
+            }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: AVCaptureSession.wasInterruptedNotification, object: appState.cameraKeepAlive.session)) { _ in
+            if needsCamera { appState.cameraKeepAlive.status = .unavailable("Camera interrupted") }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: AVCaptureSession.interruptionEndedNotification, object: appState.cameraKeepAlive.session)) { _ in
+            if needsCamera && appState.cameraKeepAlive.session.isRunning {
+                appState.cameraKeepAlive.status = .active
             }
         }
         .onChange(of: keepAwake, initial: true) { _, enabled in

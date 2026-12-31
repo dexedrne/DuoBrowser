@@ -15,7 +15,7 @@ struct OuterScreenCanvas: View {
                 contentLayer
                     .padding(isPreview ? 18 : 28)
 
-                if config.showCornerBadge {
+                if config.showCornerBadge && config.mode != .webWidget {
                     VStack {
                         HStack {
                             HStack(spacing: 5) {
@@ -122,7 +122,7 @@ struct OuterScreenCanvas: View {
     }
 
     private var clockContent: some View {
-        TimelineView(.periodic(from: .now, by: config.showSeconds ? 1 : 15)) { context in
+        TimelineView(.periodic(from: Calendar.current.dateInterval(of: .minute, for: .now)?.start ?? .now, by: config.showSeconds ? 1 : 60)) { context in
             VStack(spacing: isPreview ? 6 : 12) {
                 if config.showDate {
                     Text(context.date.formatted(.dateTime.weekday(.wide).month(.abbreviated).day()))
@@ -199,7 +199,8 @@ struct OuterScreenCanvas: View {
                     .aspectRatio(contentMode: config.photoFillMode ? .fill : .fit)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .clipped()
-                    .padding(isPreview ? -18 : -28)
+                    .id(config.widgetURLString)
+                    .padding(-28)
             } else {
                 VStack(spacing: 10) {
                     Image(systemName: "photo.badge.plus")
@@ -247,7 +248,8 @@ struct OuterScreenCanvas: View {
                 .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
             } else {
                 SimpleWebView(urlString: config.widgetURLString)
-                    .padding(isPreview ? -18 : -28)
+                    .id(config.widgetURLString)
+                    .padding(-28)
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)

@@ -36,6 +36,12 @@ On iOS 27.1+, Apple restricts simultaneous outer-display illumination while the 
 - In **ScreenLab → Inner Viewfinder Size**, you can adjust its size from **1 pt** up to **180 pt**, lower its opacity down to **2%**, toggle its border, drag it anywhere (clamped safely inside the screen), or **double-tap** it to toggle between **1 pt** and **80 pt**.
 - When the iPhone Duo is folded closed, your ScreenLab design fills the outer screen edge-to-edge with no camera session required. Tap the corner **Browser** button to switch to compact single-pane Safari anytime.
 
+## Cover shortcuts
+
+Use the status menu beside the tile controls to pause the camera, change designs, or select **Show Pump.fun**. This loads the public website in Web mode and replaces the saved Web URL. Anything on the cover is visible to people facing you. Sign-in and any site agreements are up to you.
+
+For device testing, launch with `--pump-cover` to save that preset and `--prevent-auto-lock` to enable the corresponding setting. Relaunch without arguments to verify both choices persist. Switch designs in the menu and return to Web to check the saved URL.
+
 ## Checking the unfolded display
 
 1. Unfold the Duo, open ScreenLab, and allow camera access. Check that **Camera Bridge** shows **Session Active** and the cover shows the selected design.

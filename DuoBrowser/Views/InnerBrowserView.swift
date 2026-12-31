@@ -3,6 +3,8 @@ import SwiftUI
 struct InnerBrowserView: View {
     @Bindable var appState: AppState
 
+    @AppStorage("preventAutoLock") private var preventAutoLock = false
+
     var body: some View {
         VStack(spacing: 0) {
             browserToolbar
@@ -74,26 +76,66 @@ struct InnerBrowserView: View {
 
                 Spacer()
 
-                if appState.screenLab.isOuterScreenEnabled {
-                    Button {
-                        appState.innerTab = .screenLab
-                    } label: {
-                        HStack(spacing: 5) {
-                            Circle()
-                                .fill(appState.cameraKeepAlive.status.isActive ? .green : .orange)
-                                .frame(width: 7, height: 7)
-                            Text("Outer On")
-                                .font(.caption2.weight(.semibold))
-                        }
-                        .padding(.horizontal, 10)
-                        .padding(.vertical, 5)
-                        .background(Color(.secondarySystemFill), in: Capsule())
-                    }
-                    .buttonStyle(.plain)
-                    .foregroundStyle(.primary)
-                }
+                coverMenu
             }
         }
+    }
+
+    private var coverStatus: String {
+        let config = appState.screenLab
+        guard config.isOuterScreenEnabled else { return "Outer Off" }
+        guard config.keepAliveCameraRequested else { return "Paused" }
+        switch appState.cameraKeepAlive.status {
+        case .denied: return "Permission"
+        case .unavailable: return "Unavailable"
+        case .standby: return "Waiting"
+        case .active: return config.isAccessoryAvailable ? "Outer On" : "Waiting"
+        }
+    }
+
+    private var coverMenu: some View {
+        let config = appState.screenLab
+        return Menu {
+            Button("Open ScreenLab", systemImage: "slider.horizontal.3") {
+                appState.innerTab = .screenLab
+            }
+            if appState.cameraKeepAlive.status == .denied {
+                Button("Camera Settings", systemImage: "gear") {
+                    if let url = URL(string: UIApplication.openSettingsURLString) {
+                        UIApplication.shared.open(url)
+                    }
+                }
+            }
+            Toggle("Outer Screen", isOn: Bindable(config).isOuterScreenEnabled)
+            Toggle("Keep On While Unfolded", isOn: Bindable(config).keepAliveCameraRequested)
+                .disabled(!config.isOuterScreenEnabled)
+            Toggle("Prevent Auto-Lock", isOn: $preventAutoLock)
+                .disabled(!config.isOuterScreenEnabled || !config.keepAliveCameraRequested)
+            Button("Show Pump.fun", systemImage: "globe") {
+                config.showPump()
+            }
+            Picker("Cover Design", selection: Bindable(config).mode) {
+                ForEach(OuterDisplayMode.allCases) { mode in
+                    Label(mode.label, systemImage: mode.symbol).tag(mode)
+                }
+            }
+            .pickerStyle(.menu)
+        } label: {
+            HStack(spacing: 5) {
+                Circle()
+                    .fill(config.isOuterScreenEnabled && config.keepAliveCameraRequested &&
+                          appState.cameraKeepAlive.status.isActive && config.isAccessoryAvailable
+                          ? Color.green : Color.orange)
+                    .frame(width: 7, height: 7)
+                Text(coverStatus).font(.caption2.weight(.semibold))
+                Image(systemName: "chevron.down").font(.caption2)
+            }
+            .padding(.horizontal, 10)
+            .padding(.vertical, 6)
+            .background(Color(.secondarySystemFill), in: Capsule())
+            .foregroundStyle(.primary)
+        }
+        .accessibilityLabel("Outer screen, \(coverStatus)")
     }
 
     @ViewBuilder

@@ -119,6 +119,7 @@ struct SimpleWebView: UIViewRepresentable {
         let config = WKWebViewConfiguration()
         config.allowsInlineMediaPlayback = true
         let webView = WKWebView(frame: .zero, configuration: config)
+        webView.allowsBackForwardNavigationGestures = true
         webView.scrollView.contentInsetAdjustmentBehavior = .never
         webView.isOpaque = false
         webView.backgroundColor = .clear
@@ -127,10 +128,7 @@ struct SimpleWebView: UIViewRepresentable {
     }
 
     func updateUIView(_ webView: WKWebView, context: Context) {
-        let normalized = normalizeURL(urlString)
-        if webView.url?.absoluteString != normalized {
-            loadIfNeeded(in: webView)
-        }
+        // The parent changes view identity only when the configured URL changes.
     }
 
     private func normalizeURL(_ raw: String) -> String {
