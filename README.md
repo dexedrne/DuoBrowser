@@ -51,6 +51,10 @@ The chart uses [Coinbase Exchange candles](https://docs.cdp.coinbase.com/api-ref
 
 Check the cover by switching from BTC to SOL and changing the range. Confirm the label and prices update together, candlesticks fit the plot and a failed refresh marks previous data as delayed. Check the next coin appears after 30 seconds with cycling enabled. Switch back to the first pair offline and verify its cached chart appears with a delay warning. An uncached pair should show no prices until it loads.
 
+## Floating BTC chart
+
+On supported devices, **Float BTC** opens a separate 24-hour BTC/USD line chart in Picture in Picture on the inner screen. Use **Stop BTC** or the system close control to end it. The chart uses public candle data. It does not display or record the camera. To check background refresh, compare the displayed fetch time before and after a minute in another app.
+
 ## Cover dashboards
 
 Choose **Cover Design** in the browser status menu or open **ScreenLab → Display Mode**.

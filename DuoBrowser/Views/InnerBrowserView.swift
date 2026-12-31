@@ -99,6 +99,7 @@ struct InnerBrowserView: View {
 
                 Spacer()
 
+                FloatingChartButton()
                 coverMenu
             }
         }

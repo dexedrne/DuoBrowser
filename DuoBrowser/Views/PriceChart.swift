@@ -47,7 +47,7 @@ struct ChartControls: View {
     }
 }
 
-private struct Candle: Identifiable {
+struct Candle: Identifiable {
     let id: Date
     let low, high, open, close: Double
 
@@ -149,7 +149,7 @@ struct PriceChart: View {
                 failed = false
                 repeat {
                     do {
-                        let values = try await history(symbol, span)
+                        let values = try await Self.history(symbol, span)
                         try Task.checkCancellation()
                         let fresh = Snapshot(rows: values, fetched: .now)
                         Self.cache[key] = fresh
@@ -203,7 +203,11 @@ struct PriceChart: View {
         }
     }
 
-    private func history(_ coin: Coin, _ span: Span) async throws -> [Candle] {
+    static func bitcoinDay() async throws -> [Candle] {
+        try await history(.BTC, .day)
+    }
+
+    private static func history(_ coin: Coin, _ span: Span) async throws -> [Candle] {
         guard let url = URL(string: "https://api.exchange.coinbase.com/products/\(coin.rawValue)-USD/candles?granularity=\(span.interval)") else {
             throw URLError(.badURL)
         }
