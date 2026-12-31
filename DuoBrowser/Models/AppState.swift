@@ -70,22 +70,4 @@ final class AppState {
             maximizedTileID = tileID
         }
     }
-
-    func setOuterScreenEnabled(_ enabled: Bool) {
-        screenLab.isOuterScreenEnabled = enabled
-        if !enabled {
-            cameraKeepAlive.stop()
-        } else if screenLab.keepAliveCameraRequested {
-            Task { await cameraKeepAlive.start() }
-        }
-    }
-
-    func setCameraKeepAliveRequested(_ requested: Bool) {
-        screenLab.keepAliveCameraRequested = requested
-        if requested && screenLab.isOuterScreenEnabled {
-            Task { await cameraKeepAlive.start() }
-        } else {
-            cameraKeepAlive.stop()
-        }
-    }
 }

@@ -3,6 +3,7 @@ import SwiftUI
 
 struct ScreenLabView: View {
     @Bindable var appState: AppState
+    @AppStorage("preventAutoLock") private var preventAutoLock = false
     @State private var selectedPhotoItem: PhotosPickerItem?
 
     private var config: ScreenLabConfig { appState.screenLab }
@@ -176,12 +177,7 @@ struct ScreenLabView: View {
             Text("Outer Display Control")
                 .font(.headline)
 
-            Toggle(
-                isOn: Binding(
-                    get: { config.isOuterScreenEnabled },
-                    set: { appState.setOuterScreenEnabled($0) }
-                )
-            ) {
+            Toggle(isOn: Bindable(config).isOuterScreenEnabled) {
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Enable Outer Screen")
                         .font(.subheadline.weight(.semibold))
@@ -193,12 +189,7 @@ struct ScreenLabView: View {
 
             Divider()
 
-            Toggle(
-                isOn: Binding(
-                    get: { config.keepAliveCameraRequested },
-                    set: { appState.setCameraKeepAliveRequested($0) }
-                )
-            ) {
+            Toggle(isOn: Bindable(config).keepAliveCameraRequested) {
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Keep On While Unfolded")
                         .font(.subheadline.weight(.semibold))
@@ -208,6 +199,19 @@ struct ScreenLabView: View {
                 }
             }
             .disabled(!config.isOuterScreenEnabled)
+
+            Divider()
+
+            Toggle(isOn: $preventAutoLock) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Prevent Auto-Lock")
+                        .font(.subheadline.weight(.semibold))
+                    Text("Keeps your phone unlocked while the outer display and camera are active. Uses more battery.")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+            }
+            .disabled(!config.isOuterScreenEnabled || !config.keepAliveCameraRequested)
 
             Divider()
 

@@ -36,6 +36,13 @@ On iOS 27.1+, Apple restricts simultaneous outer-display illumination while the 
 - In **ScreenLab → Inner Viewfinder Size**, you can adjust its size from **1 pt** up to **180 pt**, lower its opacity down to **2%**, toggle its border, drag it anywhere (clamped safely inside the screen), or **double-tap** it to toggle between **1 pt** and **80 pt**.
 - When the iPhone Duo is folded closed, your ScreenLab design fills the outer screen edge-to-edge with no camera session required. Tap the corner **Browser** button to switch to compact single-pane Safari anytime.
 
+## Checking the unfolded display
+
+1. Unfold the Duo, open ScreenLab, and allow camera access. Check that **Camera Bridge** shows **Session Active** and the cover shows the selected design.
+2. Turn on **Prevent Auto-Lock** and wait past your usual Auto-Lock interval. Both screens should remain awake. This setting defaults to off because it keeps the phone unlocked and uses extra battery.
+3. Turn off **Keep On While Unfolded**. Check that the camera returns to standby and Auto-Lock works normally.
+4. Turn it back on, then fold the phone or switch apps. The camera should stop. Return to DuoBrowser unfolded and verify the cover resumes.
+
 ## Project Structure
 
 ```text

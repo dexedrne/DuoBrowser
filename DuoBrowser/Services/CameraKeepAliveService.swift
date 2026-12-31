@@ -29,7 +29,6 @@ final class CameraKeepAliveService {
     var status: Status = .standby
     @ObservationIgnored let session = AVCaptureSession()
     @ObservationIgnored private let sessionQueue = DispatchQueue(label: "com.duobrowser.camera.keepalive")
-    @ObservationIgnored private var isConfigured = false
 
     func start() async {
         guard let device = AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: .back)
@@ -42,6 +41,7 @@ final class CameraKeepAliveService {
         switch authStatus {
         case .notDetermined:
             let granted = await AVCaptureDevice.requestAccess(for: .video)
+            guard !Task.isCancelled else { return }
             if !granted {
                 status = .denied
                 return
@@ -56,38 +56,36 @@ final class CameraKeepAliveService {
         }
 
         let captureSession = session
-        let configuredAlready = isConfigured
-        let result: Result<Void, Error> = await withCheckedContinuation { continuation in
+        guard !Task.isCancelled else { return }
+        let result: Bool = await withCheckedContinuation { continuation in
             sessionQueue.async {
-                if !configuredAlready {
+                if captureSession.inputs.isEmpty {
                     captureSession.beginConfiguration()
                     captureSession.sessionPreset = .low
                     do {
                         let input = try AVCaptureDeviceInput(device: device)
-                        if captureSession.canAddInput(input) {
-                            captureSession.addInput(input)
+                        guard captureSession.canAddInput(input) else {
+                            captureSession.commitConfiguration()
+                            continuation.resume(returning: false)
+                            return
                         }
+                        captureSession.addInput(input)
                         captureSession.commitConfiguration()
                     } catch {
                         captureSession.commitConfiguration()
-                        continuation.resume(returning: .failure(error))
+                        continuation.resume(returning: false)
                         return
                     }
                 }
                 if !captureSession.isRunning {
                     captureSession.startRunning()
                 }
-                continuation.resume(returning: .success(()))
+                continuation.resume(returning: captureSession.isRunning && !captureSession.isInterrupted)
             }
         }
 
-        switch result {
-        case .success:
-            isConfigured = true
-            status = .active
-        case .failure:
-            status = .unavailable("Camera unavailable")
-        }
+        guard !Task.isCancelled else { return }
+        status = result ? .active : .unavailable("Camera unavailable")
     }
 
     func stop() {

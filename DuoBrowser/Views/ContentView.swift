@@ -4,6 +4,19 @@ struct ContentView: View {
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @State private var appState = AppState()
 
+    @Environment(\.scenePhase) private var scenePhase
+    @AppStorage("preventAutoLock") private var preventAutoLock = false
+
+    private var needsCamera: Bool {
+        scenePhase == .active && horizontalSizeClass == .regular &&
+        appState.screenLab.isOuterScreenEnabled && appState.screenLab.keepAliveCameraRequested
+    }
+
+    private var keepAwake: Bool {
+        preventAutoLock && needsCamera && appState.screenLab.isAccessoryAvailable &&
+        appState.cameraKeepAlive.status.isActive
+    }
+
     var body: some View {
         Group {
             if #available(iOS 27.1, *) {
@@ -22,6 +35,20 @@ struct ContentView: View {
             } else {
                 adaptiveRoot
             }
+        }
+        .task(id: needsCamera) {
+            if needsCamera {
+                await appState.cameraKeepAlive.start()
+            } else {
+                appState.cameraKeepAlive.stop()
+            }
+        }
+        .onChange(of: keepAwake, initial: true) { _, enabled in
+            UIApplication.shared.isIdleTimerDisabled = enabled
+        }
+        .onDisappear {
+            appState.cameraKeepAlive.stop()
+            UIApplication.shared.isIdleTimerDisabled = false
         }
     }
 
@@ -47,11 +74,6 @@ struct ContentView: View {
 
             if appState.screenLab.isOuterScreenEnabled && appState.screenLab.keepAliveCameraRequested {
                 CameraViewfinderOverlay(appState: appState)
-            }
-        }
-        .task {
-            if appState.screenLab.isOuterScreenEnabled && appState.screenLab.keepAliveCameraRequested {
-                await appState.cameraKeepAlive.start()
             }
         }
     }
